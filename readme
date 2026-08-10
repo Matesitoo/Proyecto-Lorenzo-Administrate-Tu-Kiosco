@@ -1,6 +1,6 @@
-Entrega 1: Equipos, Roles e Ideas Iniciales 
+***Entrega 1: Equipos, Roles e Ideas Iniciales.*** 
 
- 
+
 
 Nombre del proyecto: 
 
@@ -76,7 +76,7 @@ de tareas, control de inventario y ventas.
 
 
 
-Entrega 2: Proyecto + Gantt + Curva S Proyectada 
+***Entrega 2: Proyecto + Gantt + Curva S Proyectada.***
 
  
 
@@ -86,7 +86,7 @@ Alcance del proyecto:
 
 El sistema permitirá: 
 
-Gestión de productos: 
+Gestión de productos.
 
 Entrada de productos. 
 
@@ -179,7 +179,25 @@ Avance acumulado
 9 - 100% 
 
 
-Entrega 3: Alcance, Requerimientos y Curva S Actualizada. 
+
+Diagrama de Gantt:
+==========================================================================================================
+ACTIVIDAD                        | SEM 1 | SEM 2 | SEM 3 | SEM 4 | SEM 5 | SEM 6 | SEM 7 | SEM 8 | SEM 9 |
+---------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+1. Formación y planificación     | █████ |       |       |       |       |       |       |       |       |
+2. Análisis de requerimientos    |       | █████ |       |       |       |       |       |       |       |
+3. Diseño preliminar (Interfaz)  |       |       | █████ |       |       |       |       |       |       |
+4. Diseño técnico y B.D.         |       |       |       | █████ |       |       |       |       |       |
+5. Desarrollo módulo productos   |       |       |       |       | █████ |       |       |       |       |
+6. Desarrollo módulo ventas      |       |       |       |       |       | █████ |       |       |       |
+7. Integración y pruebas         |       |       |       |       |       |       | █████ |       |       |
+8. Corrección de errores         |       |       |       |       |       |       |       | █████ |       |
+9. Presentación final            |       |       |       |       |       |       |       |       | █████ |
+---------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+Avance acumulado (%)             |   5%  |  15%  |  25%  |  40%  |  60%  |  75%  |  90%  |  95%  | 100%  |
+==========================================================================================================
+
+***Entrega 3: Alcance, Requerimientos y Curva S Actualizada.*** 
 
 Alcance del Proyecto 
 
@@ -298,6 +316,25 @@ Avance acumulado
 8 - 95% 
 
 9 - 100% 
+
+
+
+Diagrama de Gantt:
+==========================================================================================================
+ACTIVIDAD                        | SEM 1 | SEM 2 | SEM 3 | SEM 4 | SEM 5 | SEM 6 | SEM 7 | SEM 8 | SEM 9 |
+---------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+1. Formación y planificación     | █████ |       |       |       |       |       |       |       |       |
+2. Análisis de requerimientos    |       | █████ |       |       |       |       |       |       |       |
+3. Diseño preliminar (Interfaz)  |       |       | █████ |       |       |       |       |       |       |
+4. Diseño técnico y B.D.         |       |       |       | █████ |       |       |       |       |       |
+5. Desarrollo módulo productos   |       |       |       |       | █████ | █████ |       |       |       |
+6. Desarrollo módulo ventas      |       |       |       |       |       |       | █████ |       |       |
+7. Integración y pruebas         |       |       |       |       |       |       |       | █████ |       |
+8. Corrección de errores y UX    |       |       |       |       |       |       |       |       | █████ |
+9. Presentación final            |       |       |       |       |       |       |       |       | █████ |
+---------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+Avance acumulado (%)             |   5%  |  15%  |  20%  |  30%  |  50%  |  75%  |  90%  |  95%  | 100%  |
+==========================================================================================================
 
 Fundamentación de las desviaciones: 
 
