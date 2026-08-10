@@ -470,6 +470,14 @@ de ventas y la consulta de datos relevantes. El diseño modular del sistema favo
 la incorporación de nuevas funcionalidades, permitiendo que el proyecto pueda ampliarse de acuerdo con
 las necesidades del negocio.
 
+Como esta compuesta la base de datos actual:
+
+La base de datos kiosco_db tiene cuatro tablas: usuarios (admins y vendedores), productos (nombre, categoría, precio, stock y stock mínimo),
+ventas (vendedor, método de pago, total y fecha) y venta_productos (detalle de cada venta con productos, cantidades y precios), todas relacionadas
+para gestionar inventario, registrar ventas y generar reportes automáticamente.
+
+
+
 Alumnos: Torps Mateo, Pirola Lucas y Silva Yoel. 
 
 Profesor: Perez Lorenzo. 
