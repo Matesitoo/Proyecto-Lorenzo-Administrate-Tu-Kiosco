@@ -1,15 +1,39 @@
 // reportes.js - Reportes y estadisticas
 
-var productos = JSON.parse(localStorage.getItem('productos')) || [];
-var ventas = JSON.parse(localStorage.getItem('ventas')) || [];
+var productos = [];
+var ventas = [];
 
 document.addEventListener('DOMContentLoaded', function() {
-    cargarGraficos();
-    mostrarResumen();
-    agregarBotonExportarReportes();
+    cargarDatosReportes();
 });
 
+async function cargarDatosReportes() {
+    try {
+        var productosResult = await api('products.list');
+        var ventasResult = await api('sales.list');
+        productos = productosResult.productos;
+        ventas = ventasResult.ventas.map(function(v) {
+            v.total = parseFloat(v.total);
+            v.productos = v.productos.map(function(p) {
+                p.cantidad = parseInt(p.cantidad);
+                return p;
+            });
+            return v;
+        });
+        cargarGraficos();
+        mostrarResumen();
+        agregarBotonExportarReportes();
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+    }
+}
+
 function cargarGraficos() {
+    if (typeof Chart === 'undefined') {
+        mostrarToast('No se pudieron cargar los gráficos. Verifique su conexión a Internet.', 'warning');
+        return;
+    }
+
     // Grafico de ventas por dia
     var ctxVentas = document.getElementById('graficoVentas');
     if (!ctxVentas) return;
@@ -160,7 +184,7 @@ function agregarBotonExportarReportes() {
     
     var boton = document.createElement('button');
     boton.id = 'btnExportarReportes';
-    boton.innerText = 'Exportar Reportes a Excel';
+    boton.innerText = 'Exportar Reportes a CSV';
     boton.style.cssText = 'margin-top: 15px; padding: 10px 20px; background: #8b5cf6; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;';
     
     boton.onclick = function() {

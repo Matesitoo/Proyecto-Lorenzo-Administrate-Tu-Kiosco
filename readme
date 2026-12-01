@@ -1,371 +1,257 @@
-***Entrega 1: Equipos, Roles e Ideas Iniciales.*** 
+# Adminístrate tu Kiosco
 
+## Índice
 
+| Hito                                                              | Contenido                                        |
+|:-----------------------------------------------------------------:|:------------------------------------------------:|
+| [Hito 1](#hito-1-equipo-roles-e-idea-inicial)                     | Equipo, roles, problema y objetivos              |
+| [Hito 2](#hito-2-proyecto-y-planificacion-inicial)                | Alcance inicial, Gantt y Curva S proyectada      |
+| [Hito 3](#hito-3-alcance-requerimientos-y-analisis-computacional) | Alcance, requisitos y análisis computacional     |
+| [Hito 4](#hito-4-diseno-tecnico-revision-de-github-y-prototipo)   | Arquitectura, repositorio, prototipo y avance    |
+| [Hito 5](#hito-5-integracion-tecnica-gestion-y-seguimiento)       | Integración técnica, WBS, equipo y planificación |
+| [Hito 6](#hito-6-pruebas-correcciones-y-cierre)                   | Pruebas, resultados y cierre                     |
 
-Nombre del proyecto: 
+<a id="hito-1-equipo-roles-e-idea-inicial"></a>
+## Hito 1 — Equipo, roles e idea inicial
 
-Adminístrate tu Kiosco - Sistema de Gestión para Kioscos 
+### Datos del proyecto
 
- 
+| Dato      | Información                                              |
+|:---------:|:--------------------------------------------------------:|
+| Proyecto  | Adminístrate tu Kiosco — Sistema de Gestión para Kioscos |
+| Profesor  | Perez Lorenzo                                            |
+| Año/curso | 7mo 5ta                                                  |
+| Escuela   | EEST N°1 José Rafael Cantón                              |
 
-Integrantes y roles: 
+### Integrantes y roles
 
-Integrantes con cada: 
+| Integrante   | Rol                  | Funciones                                                              |
+|:------------:|:--------------------:|:----------------------------------------------------------------------:|
+| Torps Mateo  | Líder de proyecto    | Organización, documentación, seguimiento, programacion y base de datos |
+| Silva Yoel   | Analista y diseñador | Requerimientos, casos de uso y diseño de interfaces                    |
+| Pirola Lucas | Desarrollador        | Programación y base de datos                                           |
 
-Rol:  
-
- 
-
-Funciones: 
-
- 
-
-Torps Mateo 
-
-Líder de proyecto 
-
-Organización, documentación y seguimiento 
-
- 
-
-Silva Yoel 
-
-Analista y diseñador 
-
-Requerimientos, casos de uso y diseño de interfaces 
-
- 
-
-Pirola Lucas 
-
-Desarrollador 
-
-Programación y base de datos 
-
- 
-
-Idea inicial: 
+### Idea inicial
 
 Nosotros creemos que es necesaria una aplicación destinada a la administración de un kiosco que en
-principio permita: 
+principio permita:
 
-Gestionar productos. 
+- Gestionar productos.
+- Controlar stock.
+- Registrar ventas.
+- Consultar historial de ventas.
+- Generar reportes básicos.
+- Gestionar usuarios del sistema.
 
-Controlar stock. 
+### Problema detectado
 
-Registrar ventas. 
-
-Consultar historial de ventas. 
-
-Generar reportes básicos. 
-
-Gestionar usuarios del sistema. 
-
- 
-
-Problema detectado: 
 Vimos que muchos kioscos realizan el control de stock y ventas de forma escrita u oral, y cuando
-esto no está bien organizado suelen ocurrir varios errores. 
+esto no está bien organizado suelen ocurrir varios errores.
 
- 
-
-Objetivo general: 
+### Objetivo general
 
 Queremos desarrollar un sistema que facilite la administración de un kiosco mediante la automatización
-de tareas, control de inventario y ventas. 
+de tareas, control de inventario y ventas.
 
 
+<a id="hito-2-proyecto-y-planificacion-inicial"></a>
+## Hito 2 — Proyecto y planificación inicial
 
-***Entrega 2: Proyecto + Gantt + Curva S Proyectada.***
+### Alcance inicial
 
- 
+El sistema permitirá:
 
-Alcance del proyecto: 
+- **Gestión de productos:** entrada, salida, modificación y consulta.
+- **Gestión de stock:** control de inventario, actualización automática tras una venta y alertas de stock bajo.
+- **Gestión de ventas:** registro de ventas, cálculo automático del total e historial.
+- **Gestión de usuarios:** inicio de sesión con perfiles de administrador y empleado.
 
- 
+### Gantt proyectado
 
-El sistema permitirá: 
+| Semana | Actividad                            |
+|:------:|:------------------------------------:|
+| 1      | Formación del equipo y planificación |
+| 2      | Análisis de lo que necesitamos       |
+| 3      | Diseño preliminar                    |
+| 4      | Diseño técnico y base de datos       |
+| 5      | Desarrollo del módulo de productos   |
+| 6      | Desarrollo del módulo de ventas      |
+| 7      | Integración y pruebas                |
+| 8      | Corrección de errores                |
+| 9      | Presentación final                   |
 
-Gestión de productos.
+### Curva S proyectada
 
-Entrada de productos. 
+La curva se presenta con una escala común de doce semanas para mantener correlatividad
+con los hitos posteriores. Los porcentajes representan el progreso acumulado estimado
+en la primera planificación del proyecto.
 
-Salida de productos. 
+| Semana | Actividad principal                        | Avance estimado acumulado |
+|:------:|:------------------------------------------:|:-------------------------:|
+| 1      | Formación y planificación                  | 5%                        |
+| 2      | Análisis de requerimientos                 | 15%                       |
+| 3      | Diseño preliminar                          | 20%                       |
+| 4      | Diseño técnico y base de datos             | 30%                       |
+| 5      | Desarrollo del módulo de productos         | 50%                       |
+| 6      | Desarrollo de ventas y stock               | 75%                       |
+| 7      | Integración inicial del prototipo          | 88%                       |
+| 8      | Revisión y correcciones                    | 92%                       |
+| 9      | Cierre del prototipo académico (Hito 4)    | 92%                       |
+| 10     | Integración PHP y MySQL (Hito 5)           | 96%                       |
+| 11     | Pruebas y correcciones técnicas (Hito 5/6) | 98%                       |
+| 12     | Presentación y cierre final (Hito 6)       | 100%                      |
 
-Modificación de productos. 
+### Diagrama de Gantt proyectado
 
-Consulta de productos. 
+| Actividad                             | S1  | S2  | S3  | S4  | S5  | S6  | S7  | S8  | S9               |
+|:-------------------------------------:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:----------------:|
+| 1. Formación y planificación          | ●   |     |     |     |     |     |     |     |                  |
+| 2. Análisis de requerimientos         |     | ●   |     |     |     |     |     |     |                  |
+| 3. Diseño preliminar (interfaz)       |     |     | ●   |     |     |     |     |     |                  |
+| 4. Diseño técnico y base de datos     |     |     |     | ●   |     |     |     |     |                  |
+| 5. Desarrollo del módulo de productos |     |     |     |     | ●   |     |     |     |                  |
+| 6. Desarrollo del módulo de ventas    |     |     |     |     |     | ●   |     |     |                  |
+| 7. Integración y pruebas              |     |     |     |     |     |     | ●   |     |                  |
+| 8. Corrección de errores              |     |     |     |     |     |     |     | ●   |                  |
+| 9. Presentación final                 |     |     |     |     |     |     |     |     | ●                |
+| Avance acumulado                      | 5%  | 15% | 20% | 30% | 50% | 75% | 88% | 92% | 92% / 100% final |
 
- 
+<a id="hito-3-alcance-requerimientos-y-analisis-computacional"></a>
+## Hito 3 — Alcance, requerimientos y análisis computacional
 
-Gestión de stock: 
+### Alcance del proyecto
 
-Control de inventario. 
-
-Actualización automática tras una venta. 
-
-Alertas de stock bajo. 
-
- 
-
-Gestión de ventas: 
-
-Registro de ventas. 
-
-Cálculo automático del total. 
-
-Historial de ventas. 
-
- 
-
-Gestión de usuarios: 
-
-Inicio de sesión. 
-
-Administrador. 
-
-Empleado. 
-
-Gantt proyectado: 
-
-Semana 
-
-
-
-Actividad 
-
-1 - Formación del equipo y planificación. 
-
-2 - Análisis de lo que necesitamos. 
-
-3 - Diseño preliminar. 
-
-4 - Diseño técnico y base de datos. 
-
-5 - Desarrollo del módulo de productos. 
-
-6 - Desarrollo del módulo de ventas. 
-
-7 - Integración y pruebas. 
-
-8 - Corrección de errores. 
-
-9 - Presentación final. 
-
-
-
-Curva S proyectada: 
-
-Semana 
-
-Avance acumulado 
-
-1 - 5% 
-
-2 - 15% 
-
-3 - 25% 
-
-4 - 40% 
-
-5 - 60% 
-
-6 - 75% 
-
-7 - 90% 
-
-8 - 95% 
-
-9 - 100% 
-
-
-
-Diagrama de Gantt:
-==========================================================================================================
-ACTIVIDAD                        | SEM 1 | SEM 2 | SEM 3 | SEM 4 | SEM 5 | SEM 6 | SEM 7 | SEM 8 | SEM 9 |
----------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-1. Formación y planificación     | █████ |       |       |       |       |       |       |       |       |
-2. Análisis de requerimientos    |       | █████ |       |       |       |       |       |       |       |
-3. Diseño preliminar (Interfaz)  |       |       | █████ |       |       |       |       |       |       |
-4. Diseño técnico y B.D.         |       |       |       | █████ |       |       |       |       |       |
-5. Desarrollo módulo productos   |       |       |       |       | █████ |       |       |       |       |
-6. Desarrollo módulo ventas      |       |       |       |       |       | █████ |       |       |       |
-7. Integración y pruebas         |       |       |       |       |       |       | █████ |       |       |
-8. Corrección de errores         |       |       |       |       |       |       |       | █████ |       |
-9. Presentación final            |       |       |       |       |       |       |       |       | █████ |
----------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-Avance acumulado (%)             |   5%  |  15%  |  25%  |  40%  |  60%  |  75%  |  90%  |  95%  | 100%  |
-==========================================================================================================
-
-***Entrega 3: Alcance, Requerimientos y Curva S Actualizada.*** 
-
-Alcance del Proyecto 
-
-Descripción: 
+#### Descripción
 
 El proyecto tiene como finalidad desarrollar un sistema de gestión para un kiosco, que busca facilitar
-la administración diaria del negocio mediante una aplicación sencilla e intuitiva. 
+la administración diaria del negocio mediante una aplicación sencilla e intuitiva.
 
 El sistema permitirá registrar un usuario, registrar productos, controlar el stock disponible,
 realizar ventas, consultar el historial de operaciones y visualizar información básica del
-funcionamiento del kiosco. 
+funcionamiento del kiosco.
 
 Está pensado para pequeños comercios que actualmente realizan estas tareas de forma manual y
 necesitan una herramienta informática que les permita agilizar el trabajo, reducir errores y
-mejorar la organización. 
+mejorar la organización.
 
-Funcionalidades principales: 
+#### Funcionalidades principales
 
-Login. 
+- Login.
+- Registro de ventas.
+- Gestión de productos.
+- Control de stock.
+- Historial de ventas.
 
-Registro de ventas. 
-
-Gestión de productos. 
-
-Control de stock. 
-
-Historial de ventas. 
-
-Alcance del sistema: 
+#### Alcance del sistema
 
 El proyecto se desarrollará como una aplicación de escritorio/web local, sin integración con sistemas
 de facturación electrónica, pagos en línea o lectores de código de barras. El objetivo es dar una
-solución simple para la administración básica del negocio. 
+solución simple para la administración básica del negocio.
 
-Estudio y definición del usuario 
+### Estudio y definición del usuario
 
-Usuario objetivo: 
+#### Usuario objetivo
 
-El sistema está dirigido principalmente a propietarios y empleados de kioscos de pequeña y mediana escala. 
+El sistema está dirigido principalmente a propietarios y empleados de kioscos de pequeña y mediana escala.
 
-Características del usuario: 
+#### Características del usuario
 
-Posee conocimientos básicos de informática.  
-
-Necesita registrar ventas de manera rápida.  
-
-Requiere controlar el stock de productos.  
-
-Consulta frecuentemente el historial de ventas.  
-
-Busca una herramienta simple, rápida y fácil de utilizar.  
+- Posee conocimientos básicos de informática.
+- Necesita registrar ventas de manera rápida.
+- Requiere controlar el stock de productos.
+- Consulta frecuentemente el historial de ventas.
+- Busca una herramienta simple, rápida y fácil de utilizar.
 
 Por este motivo, la interfaz fue diseñada con un estilo minimalista, intuitivo y de acceso rápido a
-las funciones principales. 
+las funciones principales.
 
- 
+### Requerimientos del sistema
 
-Requerimientos del Sistema 
+#### Requerimientos funcionales
 
-Requerimientos Funcionales: 
+| Código | Requerimiento                                            |
+|:------:|:--------------------------------------------------------:|
+| RF-1   | Registrar un nuevo usuario.                              |
+| RF-2   | Registrar nuevos productos.                              |
+| RF-3   | Modificar productos existentes.                          |
+| RF-4   | Eliminar productos.                                      |
+| RF-5   | Almacenar nombre, precio y stock de cada producto.       |
+| RF-6   | Buscar productos para realizar ventas.                   |
+| RF-7   | Agregar productos a un carrito de compra.                |
+| RF-8   | Calcular automáticamente subtotales y total de la venta. |
+| RF-9   | Descontar automáticamente el stock luego de cada venta.  |
+| RF-10  | Registrar las ventas realizadas.                         |
+| RF-11  | Consultar el historial de ventas.                        |
 
-RF-1: Registrar un nuevo usuario. 
+#### Requerimientos no funcionales
 
-RF-2: Registrar nuevos productos. 
+| Código | Requerimiento                                                                            |
+|:------:|:----------------------------------------------------------------------------------------:|
+| RNF-1  | Interfaz intuitiva y fácil de utilizar.                                                  |
+| RNF-2  | Respuesta rápida a las acciones del usuario.                                             |
+| RNF-3  | Conservación de datos mediante almacenamiento local durante el desarrollo del prototipo. |
+| RNF-4  | Compatibilidad con navegadores modernos que soporten HTML5, CSS3 y JavaScript.           |
 
-RF-3: Modificar productos existentes. 
+### Curva S acumulada estimada para la planificación
 
-RF-4: Eliminar productos. 
+Esta curva conserva la escala acumulativa de doce semanas utilizada por los hitos siguientes.
+Sus porcentajes son la estimación de planificación de ese momento, no un registro semanal de avance
+real. El 100% corresponde al cierre final del proyecto, no únicamente al prototipo de un hito.
 
-RF-5: Almacenar nombre, precio y stock de cada producto. 
-
-RF-6: Buscar productos para realizar ventas. 
-
-RF-7: Agregar productos a un carrito de compra. 
-
-RF-8: Calcular automáticamente subtotales y total de la venta. 
-
-RF-9: Descontar automáticamente el stock luego de cada venta. 
-
-RF-10: Registrar las ventas realizadas. 
-
-RF-11: Consultar el historial de ventas. 
-
- 
-
-Requerimientos No Funcionales: 
-
-RNF-1: Interfaz intuitiva y fácil de utilizar. 
-
-RNF-2: Respuesta rápida a las acciones del usuario. 
-
-RNF-3: Conservación de datos mediante almacenamiento local durante el desarrollo del prototipo. 
-
-RNF-4: Compatibilidad con navegadores modernos que soporten HTML5, CSS3 y JavaScript. 
-
- 
-
-Curva S actualizada:
-
-Avance acumulado 
-
-1 - 5% 
-
-2 - 15% 
-
-3 - 20% 
-
-4 - 30% 
-
-5 - 50% 
-
-6 - 75% 
-
-7 - 90% 
-
-8 - 95% 
-
-9 - 100% 
+| Semana | Actividad principal                | Avance estimado acumulado |
+|:------:|:----------------------------------:|:-------------------------:|
+| 1      | Formación y planificación          | 5%                        |
+| 2      | Análisis de requerimientos         | 15%                       |
+| 3      | Diseño preliminar                  | 20%                       |
+| 4      | Diseño técnico y base de datos     | 30%                       |
+| 5      | Desarrollo del módulo de productos | 50%                       |
+| 6      | Desarrollo de ventas y stock       | 75%                       |
+| 7      | Integración inicial del prototipo  | 88%                       |
+| 8      | Revisión técnica y correcciones    | 92%                       |
+| 9      | Hito 4: documentación y prototipo  | 92%                       |
+| 10     | Hito 5: integración PHP/MySQL      | 96%                       |
+| 11     | Hito 5/6: pruebas y correcciones   | 98%                       |
+| 12     | Hito 6: presentación final         | 100%                      |
 
 
 
-Diagrama de Gantt:
-==========================================================================================================
-ACTIVIDAD                        | SEM 1 | SEM 2 | SEM 3 | SEM 4 | SEM 5 | SEM 6 | SEM 7 | SEM 8 | SEM 9 |
----------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-1. Formación y planificación     | █████ |       |       |       |       |       |       |       |       |
-2. Análisis de requerimientos    |       | █████ |       |       |       |       |       |       |       |
-3. Diseño preliminar (Interfaz)  |       |       | █████ |       |       |       |       |       |       |
-4. Diseño técnico y B.D.         |       |       |       | █████ |       |       |       |       |       |
-5. Desarrollo módulo productos   |       |       |       |       | █████ | █████ |       |       |       |
-6. Desarrollo módulo ventas      |       |       |       |       |       |       | █████ |       |       |
-7. Integración y pruebas         |       |       |       |       |       |       |       | █████ |       |
-8. Corrección de errores y UX    |       |       |       |       |       |       |       |       | █████ |
-9. Presentación final            |       |       |       |       |       |       |       |       | █████ |
----------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-Avance acumulado (%)             |   5%  |  15%  |  20%  |  30%  |  50%  |  75%  |  90%  |  95%  | 100%  |
-==========================================================================================================
+### Diagrama de Gantt actualizado
 
-Fundamentación de las desviaciones: 
+| Actividad                             | S1  | S2  | S3  | S4  | S5  | S6  | S7  | S8  | S9               |
+|:-------------------------------------:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:----------------:|
+| 1. Formación y planificación          | ●   |     |     |     |     |     |     |     |                  |
+| 2. Análisis de requerimientos         |     | ●   |     |     |     |     |     |     |                  |
+| 3. Diseño preliminar (interfaz)       |     |     | ●   |     |     |     |     |     |                  |
+| 4. Diseño técnico y base de datos     |     |     |     | ●   |     |     |     |     |                  |
+| 5. Desarrollo del módulo de productos |     |     |     |     | ●   | ●   |     |     |                  |
+| 6. Desarrollo del módulo de ventas    |     |     |     |     |     |     | ●   |     |                  |
+| 7. Integración y pruebas              |     |     |     |     |     |     |     | ●   |                  |
+| 8. Corrección de errores y UX         |     |     |     |     |     |     |     |     | ●                |
+| 9. Presentación final                 |     |     |     |     |     |     |     |     | ●                |
+| Avance acumulado                      | 5%  | 15% | 20% | 30% | 50% | 75% | 88% | 92% | 92% / 100% final |
+
+#### Fundamentación de las desviaciones
 
 Durante el desarrollo del proyecto se detectaron pequeñas diferencias entre el cronograma
-planificado y el avance real. 
+planificado y el avance real.
 
-Las principales causas fueron: 
+- Tiempo adicional destinado al aprendizaje y práctica de las tecnologías utilizadas.
+- Corrección de errores encontrados durante la implementación de las funcionalidades.
+- Mejoras en el diseño de la interfaz para optimizar la experiencia del usuario.
+- Coordinación entre los integrantes del grupo para distribuir las tareas.
 
-Tiempo adicional destinado al aprendizaje y práctica de las tecnologías utilizadas.  
+A pesar de estas diferencias, en ese corte se estimó que el proyecto continuaba conforme al
+cronograma. Esa valoración no reemplaza la medición real semanal que se registra como no disponible
+en el seguimiento final.
 
-Corrección de errores encontrados durante la implementación de las funcionalidades.  
-
-Mejoras en el diseño de la interfaz para optimizar la experiencia del usuario.  
-
-Coordinación entre los integrantes del grupo para distribuir las tareas.  
-
-A pesar de estas diferencias, el proyecto mantiene un avance acorde al cronograma previsto y no
-compromete el cumplimiento de los objetivos establecidos. 
-
- 
-
-Conclusión: 
+#### Conclusión
 
 El análisis del alcance, la definición del usuario y la elaboración de los requerimientos permitieron
 establecer una base sólida para el desarrollo del sistema. La actualización de la Curva S demuestra
 que el proyecto continúa avanzando de manera satisfactoria y dentro de los plazos previstos,
-permitiendo continuar con las siguientes etapas de diseño e implementación. 
+permitiendo continuar con las siguientes etapas de diseño e implementación.
 
-###Análisis Computacional###
-Sistema de Gestión para Kiosco
-Descripción General
+### Análisis computacional
 
 El sistema desarrollado corresponde a una aplicación destinada a la administración de un kiosco, cuyo
 propósito es optimizar el control de productos, el registro de ventas y la consulta de información
@@ -375,93 +261,74 @@ Desde el punto de vista computacional, el sistema está compuesto por diferentes
 entre sí para procesar la información ingresada por el usuario y mantener actualizados los datos del
 negocio.
 
-Entradas del sistema
+#### Entradas del sistema
 
 El sistema recibe información ingresada por el usuario, entre la que se encuentra:
 
-Nombre del producto.
-Precio.
-Cantidad de stock.
-Productos seleccionados para una venta.
-Cantidad de unidades vendidas.
+- Nombre del producto.
+- Precio.
+- Cantidad de stock.
+- Productos seleccionados para una venta.
+- Cantidad de unidades vendidas.
 
 Estos datos son validados antes de ser procesados para evitar errores durante la ejecución del sistema.
 
-Procesamiento
+#### Procesamiento
 
 Una vez ingresada la información, el sistema realiza diferentes procesos automáticamente:
 
-Registro de nuevos productos.
-Modificación y eliminación de productos.
-Búsqueda de productos.
-Cálculo automático del subtotal y total de una venta.
-Actualización del stock disponible.
-Registro del historial de ventas.
-Generación de estadísticas básicas del negocio.
+- Registro de nuevos productos.
+- Modificación y eliminación de productos.
+- Búsqueda de productos.
+- Cálculo automático del subtotal y total de una venta.
+- Actualización del stock disponible.
+- Registro del historial de ventas.
+- Generación de estadísticas básicas del negocio.
 
 Cada operación modifica la información almacenada y mantiene la consistencia de los datos.
 
-Salidas del sistema
+#### Salidas del sistema
 
 Como resultado del procesamiento, el sistema muestra al usuario:
 
-Listado actualizado de productos.
-Stock disponible.
-Total de la venta realizada.
-Historial de ventas.
-Cantidad de productos registrados.
-Estadísticas generales del negocio.
+- Listado actualizado de productos.
+- Stock disponible.
+- Total de la venta realizada.
+- Historial de ventas.
+- Cantidad de productos registrados.
+- Estadísticas generales del negocio.
 
 Toda esta información se presenta mediante una interfaz gráfica simple e intuitiva.
 
-Recursos utilizados:
+#### Recursos utilizados
 
-Hardware
-Computadora personal.
-Teclado y mouse.
-Monitor.
-Software
-Sistema operativo Windows.
-Visual Studio Code.
-Navegador web.
-HTML5.
-CSS3.
-JavaScript.
-MySQL (diseño de la base de datos).
-Algoritmo general del sistema
-El usuario inicia la aplicación.
-Selecciona la operación que desea realizar.
-Ingresa los datos correspondientes.
-El sistema valida la información ingresada.
-Se procesan los datos.
-Se actualiza la información almacenada.
-Se muestran los resultados al usuario.
-El sistema queda disponible para realizar una nueva operación.
+- **Hardware:** computadora personal, teclado, mouse y monitor.
+- **Software:** Windows, Visual Studio Code, navegador web, HTML5, CSS3, JavaScript y MySQL (diseño de la base de datos).
 
-Diagrama simplificado del funcionamiento:
+#### Algoritmo general del sistema
 
-           Usuario
-              │
-              ▼
-      Ingreso de datos
-              │
-              ▼
-   Validación de información
-              │
-              ▼
-      Procesamiento interno
-              │
-              ▼
- Actualización de productos
-      y registro de ventas
-              │
-              ▼
-      Presentación de resultados
-              │
-              ▼
-           Usuario
+1. El usuario inicia la aplicación.
+2. Selecciona la operación que desea realizar.
+3. Ingresa los datos correspondientes.
+4. El sistema valida la información ingresada.
+5. Se procesan los datos.
+6. Se actualiza la información almacenada.
+7. Se muestran los resultados al usuario.
+8. El sistema queda disponible para realizar una nueva operación.
 
-Conclusión final:
+#### Diagrama simplificado del funcionamiento
+
+```mermaid
+flowchart TD
+    U[Usuario] --> I[Ingreso de datos]
+    I --> V[Validación de información]
+    V --> P[Procesamiento interno]
+    P --> A[Actualización de productos y registro de ventas]
+    A --> R[Presentación de resultados]
+    R --> U
+```
+
+#### Conclusión
 
 El análisis computacional permitió identificar las entradas, procesos y salidas del sistema, además
 de los recursos necesarios para su funcionamiento. La estructura desarrollada garantiza una
@@ -470,18 +337,1199 @@ de ventas y la consulta de datos relevantes. El diseño modular del sistema favo
 la incorporación de nuevas funcionalidades, permitiendo que el proyecto pueda ampliarse de acuerdo con
 las necesidades del negocio.
 
-Como esta compuesta la base de datos actual:
+#### Modelo de datos inicial (antecedente del Hito 3)
 
-La base de datos kiosco_db tiene cuatro tablas: usuarios (admins y vendedores), productos (nombre, categoría, precio, stock y stock mínimo),
-ventas (vendedor, método de pago, total y fecha) y venta_productos (detalle de cada venta con productos, cantidades y precios), todas relacionadas
-para gestionar inventario, registrar ventas y generar reportes automáticamente.
+El diseño inicial proponía una base de datos llamada `kiosco_db` con cuatro tablas: `usuarios`
+(administradores y vendedores), `productos` (nombre, categoría, precio, stock y stock mínimo),
+`ventas` (vendedor, método de pago, total y fecha) y `venta_productos` (detalle de cada venta
+con productos, cantidades y precios). Este modelo fue actualizado durante la integración del
+Hito 5; el esquema vigente se documenta en esa sección y en `bd/kioscosys.sql`.
 
 
+<a id="hito-4-diseno-tecnico-revision-de-github-y-prototipo"></a>
+## Hito 4 — Diseño técnico, revisión de GitHub y prototipo
 
-Alumnos: Torps Mateo, Pirola Lucas y Silva Yoel. 
+### Estado del hito
 
-Profesor: Perez Lorenzo. 
+El Hito 4 reúne la documentación del diseño técnico, la revisión del trabajo publicado en
+GitHub y la evaluación del prototipo desarrollado hasta el momento.
 
-Año: 7mo 5ta. 
 
-Escuela: EEST N°1 José Rafael Cantón.
+### 4.1 Diseño técnico del sistema
+
+#### Arquitectura actual
+
+El sistema funciona como una aplicación web local servida por Apache en XAMPP. El frontend
+está desarrollado con HTML5, CSS3 y JavaScript; las operaciones administrativas se envían a
+una API PHP, que aplica autenticación, permisos, validaciones y lógica de negocio antes de
+acceder a MySQL mediante PDO. El historial de la calculadora se conserva localmente; los datos
+comerciales y la sesión se gestionan en el servidor.
+
+#### Diagrama de arquitectura implementada
+
+```mermaid
+flowchart LR
+    U[Usuario] --> B[Navegador]
+    B --> F[Frontend: HTML, CSS y JavaScript]
+    F -->|fetch, JSON y cookie de sesión| A[Apache: backend/api.php]
+    A --> AU[Autenticación y control de roles]
+    A --> L[Validación y lógica de negocio]
+    L --> DB[backend/db.php]
+    DB --> PDO[PDO]
+    PDO --> SQL[(MySQL: kioscosys)]
+    B -->|Historial auxiliar| LS[(localStorage)]
+```
+
+La aplicación inicia sesión mediante PHP y mantiene la autenticación en una cookie de sesión.
+La copia de los datos visibles del usuario se guarda en `localStorage` únicamente para uso de
+la interfaz; no reemplaza la autorización del servidor. Los endpoints verifican nuevamente la
+sesión y el rol antes de ejecutar operaciones protegidas.
+
+El proyecto está organizado de la siguiente manera:
+
+- `frontend/`: contiene las páginas HTML, hojas de estilo y scripts JavaScript.
+- `frontend/css/`: contiene los estilos visuales del sistema.
+- `frontend/js/`: contiene la lógica de autenticación, productos, ventas, reportes y demás módulos.
+- `backend/`: contiene la configuración de MySQL, la conexión PDO, la API y el instalador.
+- `bd/kioscosys.sql`: contiene el diseño de la base de datos MySQL.
+- `readme`: contiene la documentación del proyecto.
+
+
+#### Arquitectura lógica por módulos
+
+1. **Login:** La página de login envía las credenciales a la API PHP. El servidor verifica el hash de la
+   contraseña y crea una sesión; las acciones restringidas requieren autenticación o rol administrador.
+
+2. **Gestión de productos:** Permite consultar, agregar, modificar y eliminar productos, categorías,
+   precios, existencias y stock mínimo. El servidor limita las modificaciones a administradores.
+
+3. **Gestión de ventas:** Permite buscar productos, añadirlos a un carrito, seleccionar el método de pago
+   y finalizar una venta. El backend vuelve a comprobar el stock vigente y, en una transacción, registra
+   la venta y sus detalles y descuenta las unidades vendidas.
+
+4. **Historial:** Consulta ventas y detalles persistidos, permite filtrar por fecha y exportar el resultado.
+
+5. **Reportes:** Obtiene ventas y productos desde la API para calcular indicadores y mostrar gráficos.
+   Chart.js se carga desde un CDN y requiere conexión a Internet para dibujar los gráficos; si no está
+   disponible, la pantalla informa el problema y mantiene visibles el resumen y la exportación CSV.
+
+6. **Proveedores y pedidos:** Permite administrar proveedores y registrar pedidos asociados a productos
+   y cantidades. Los pedidos pueden estar pendientes, entregados o devueltos; cambiar a entregado
+   actualiza el stock.
+
+7. **Caja:** Permite registrar aperturas y cierres en MySQL y comparar el monto contado con el esperado
+   a partir del fondo inicial y las ventas en efectivo posteriores a la apertura.
+
+8. **Calculadora:** Brinda una calculadora auxiliar. Su historial se conserva en `localStorage` y no
+   forma parte de los datos comerciales persistidos en MySQL.
+
+
+#### Diseño de base de datos actual
+
+La base de datos SQL se denomina `kioscosys` y contiene las siguientes tablas:
+
+#### Tabla `usuarios`
+
+- id.
+- nombre_usuario.
+- contrasenia.
+- nombre_completo.
+- rol.
+- fecha_creacion.
+
+#### Tabla `productos`
+
+- id.
+- nombre.
+- categoria.
+- precio.
+- stock.
+- stock_minimo.
+- fecha_creacion.
+
+#### Tabla `ventas`
+
+- id.
+- usuario_id.
+- fecha.
+- subtotal.
+- iva.
+- total.
+- metodo_pago.
+
+#### Tabla `detalle_ventas`
+
+- id.
+- venta_id.
+- producto_id.
+- cantidad.
+- precio_unitario.
+- subtotal.
+
+##### Diagrama simplificado de relaciones
+
+```mermaid
+flowchart LR
+    U[USUARIOS] -->|1:N registra| V[VENTAS]
+    V -->|1:N contiene| D[DETALLE_VENTAS]
+    D -->|N:1 referencia| P[PRODUCTOS]
+```
+
+La tabla `usuarios` se relaciona con `ventas` mediante `usuario_id`. La tabla `ventas` se
+relaciona con `detalle_ventas` mediante `venta_id`. A su vez, cada detalle corresponde a un
+producto registrado en `productos`.
+
+
+#### Flujo técnico de una venta
+
+1. El usuario inicia sesión.
+2. Busca un producto.
+3. El frontend consulta el producto y permite indicar cantidad.
+4. El producto se agrega al carrito temporal de la página.
+5. Al confirmar, la API valida sesión, método de pago, producto, cantidad y stock vigente.
+6. El backend calcula subtotal y total usando el precio persistido.
+7. En una transacción se guarda la venta, los detalles y el descuento de stock.
+8. Si todas las operaciones tienen éxito, se confirma la transacción; si ocurre un error, se revierte.
+9. El frontend muestra el resultado y genera un ticket descargable.
+
+##### Diagrama del flujo de venta
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Frontend
+    participant API as API PHP
+    participant MySQL
+    Usuario->>Frontend: Selecciona productos y cantidades
+    Frontend->>API: Envía items y método de pago
+    API->>MySQL: Valida stock y bloquea filas
+    API->>MySQL: Guarda venta y detalles y descuenta stock
+    MySQL-->>API: Confirma transacción o informa error
+    API-->>Frontend: Devuelve resultado
+    Frontend-->>Usuario: Confirma venta o muestra error
+```
+
+##### Diagrama entidad-relación principal implementado
+
+```mermaid
+erDiagram
+    USUARIOS ||--o{ VENTAS : registra
+    VENTAS ||--|{ DETALLE_VENTAS : contiene
+    PRODUCTOS ||--o{ DETALLE_VENTAS : aparece_en
+```
+
+##### Relaciones adicionales implementadas
+
+```mermaid
+erDiagram
+    PROVEEDORES ||--o{ PEDIDOS : recibe
+    USUARIOS ||--o{ PEDIDOS : registra
+    PEDIDOS ||--|{ DETALLE_PEDIDOS : contiene
+    PRODUCTOS ||--o{ DETALLE_PEDIDOS : solicitado_en
+    USUARIOS ||--o{ MOVIMIENTOS_CAJA : registra
+```
+
+El diagrama principal muestra usuarios, ventas, detalles y productos. El bloque adicional
+completa las relaciones de proveedores, pedidos y caja. Los nombres corresponden a las tablas
+definidas en `bd/kioscosys.sql`.
+
+
+#### Corrección documental
+
+En hitos anteriores se utilizaban las denominaciones `kiosco_db` y `venta_productos`.
+De acuerdo con el archivo SQL incorporado en el repositorio, la base actual se llama
+`kioscosys` y la tabla de detalle se llama `detalle_ventas`. En la documentación final debe
+utilizarse esta última denominación.
+
+
+### 4.2 Revisión del repositorio de GitHub
+
+Repositorio:
+
+https://github.com/Matesitoo/Proyecto-Lorenzo-Administrate-Tu-Kiosco
+
+La revisión del repositorio confirmó que el proyecto se encuentra publicado en la rama `main`.
+No se detectaron cambios locales pendientes al momento de realizar la revisión y el estado
+principal coincide con el repositorio remoto `origin/main`.
+
+
+Repositorio revisado:
+
+- Rama principal: `main`.
+- Repositorio remoto: `origin`.
+- URL: `https://github.com/Matesitoo/Proyecto-Lorenzo-Administrate-Tu-Kiosco`.
+- Historial revisado: seis confirmaciones.
+
+
+Historial de desarrollo considerado:
+
+- Se incorporaron los archivos principales del frontend.
+- Se creó la estructura inicial de HTML, CSS y JavaScript.
+- Se agregó y modificó la base de datos SQL.
+- Se desarrollaron productos, ventas, historial y reportes.
+- Se incorporaron proveedores y pedidos.
+- Se agregó la gestión de caja.
+- Se incorporó una calculadora con historial.
+- Se realizaron actualizaciones y correcciones de la documentación.
+
+
+Confirmaciones principales observadas:
+
+- `c98bded`: clase del 13/07/2026, incorporación de nuevos módulos y cambios en el frontend y la base de datos.
+- `b534bc2`: incorporación del análisis computacional y actualización del README.
+- `a62958b`: actualización de archivos nuevos y modificación de módulos existentes.
+- `5eb00e7`: actualización del README.
+- `e2278f6`: actualización final registrada del README.
+
+Esta revisión permite comprobar que el desarrollo fue publicado de forma incremental y que
+los principales avances quedaron registrados en el historial de GitHub.
+
+
+Archivos principales encontrados en el repositorio:
+
+- Páginas HTML: login, inicio, productos, ventas, historial, reportes, proveedores, pedidos,
+  caja y calculadora.
+- Scripts JavaScript: autenticación, utilidades, productos, ventas, historial, reportes,
+  proveedores, pedidos, caja y calculadora.
+- Hoja de estilos general: `frontend/css/estilos.css`.
+- Diseño de base de datos: `bd/kioscosys.sql`.
+
+
+#### Estado técnico identificado en el Hito 4
+
+El prototipo utiliza datos almacenados en el navegador mediante `localStorage`. Por este motivo,
+todavía no existe una integración activa entre el frontend y MySQL. El archivo SQL representa
+el diseño futuro o de apoyo técnico, pero las operaciones actuales del sistema no realizan
+consultas SQL.
+
+Este estado corresponde a la revisión histórica del prototipo en el Hito 4; la integración se
+documenta en el Hito 5.
+
+Como observación técnica para la siguiente etapa, se recomienda:
+
+- Conectar el frontend con un backend.
+- Utilizar MySQL como almacenamiento central.
+- Implementar sesiones y contraseñas seguras.
+- Validar datos y permisos en el servidor.
+- Mantener actualizada la relación entre el modelo SQL y el código.
+
+
+### 4.3 Prototipo desarrollado
+
+El prototipo actual es una aplicación web que puede ejecutarse desde un navegador utilizando
+las páginas HTML de la carpeta `frontend`.
+
+
+#### Funcionalidades implementadas
+
+**Login**
+
+- Validación de usuario y contraseña.
+- Registro de sesión activa.
+- Identificación del usuario que realiza una operación.
+
+**Productos**
+
+- Alta de productos.
+- Modificación de productos.
+- Eliminación de productos.
+- Búsqueda por nombre.
+- Filtrado por categoría.
+- Control de stock y stock mínimo.
+- Exportación del inventario.
+
+**Ventas**
+
+- Búsqueda de productos.
+- Carrito de compras.
+- Cálculo de subtotales y total.
+- Selección del método de pago.
+- Descuento automático del stock.
+- Registro del historial.
+- Descarga de ticket.
+
+**Historial**
+
+- Visualización de ventas.
+- Filtrado por fechas.
+- Resumen de ventas y monto total.
+- Exportación a CSV.
+
+**Reportes**
+
+- Total de ventas.
+- Ingresos totales.
+- Cantidad de unidades en stock.
+- Productos más vendidos.
+- Ventas por día.
+- Gráfico de ventas y productos.
+
+**Proveedores**
+
+- Alta, modificación y eliminación de proveedores.
+- Registro de nombre, teléfono, dirección y correo electrónico.
+- Exportación de proveedores.
+
+**Pedidos**
+
+- Selección de proveedor.
+- Selección de productos.
+- Registro de cantidades.
+- Registro del monto total.
+- Estados pendiente, entregado y devuelto.
+- Actualización de stock de acuerdo con el estado.
+
+**Caja**
+
+- Apertura de caja.
+- Registro del monto inicial.
+- Cierre de caja.
+- Registro del monto final.
+- Cálculo de diferencia.
+- Resumen de ventas del día.
+
+**Calculadora**
+
+- Operaciones básicas.
+- Cálculo de porcentajes.
+- Historial de operaciones.
+- Eliminación y exportación del historial.
+
+
+#### Prueba funcional del prototipo
+
+El prototipo permite realizar el recorrido principal del sistema:
+
+1. Ingresar al sistema.
+2. Registrar un producto.
+3. Consultar el stock.
+4. Seleccionar el producto en ventas.
+5. Agregarlo al carrito.
+6. Finalizar la venta.
+7. Verificar que el stock disminuya.
+8. Consultar la venta en el historial.
+9. Visualizar los datos en los reportes.
+10. Registrar la apertura y el cierre de caja.
+
+
+#### Estado de cumplimiento
+
+- Gestión de productos: implementada.
+- Gestión de ventas: implementada.
+- Control de stock: implementado en el prototipo local.
+- Historial de ventas: implementado.
+- Reportes básicos: implementados.
+- Gestión de proveedores: implementada.
+- Gestión de pedidos: implementada.
+- Gestión de caja: implementada.
+- Inicio de sesión: implementado como prototipo local.
+- Base de datos MySQL: diseñada, sin integración activa con el frontend.
+
+
+### 4.4 Revisión de requerimientos
+
+Los requerimientos funcionales principales poseen una base operativa:
+
+- RF-1: iniciar sesión en el sistema.
+- RF-2: registrar productos.
+- RF-3: modificar productos.
+- RF-4: eliminar productos.
+- RF-5: almacenar nombre, precio, categoría y stock.
+- RF-6: buscar productos.
+- RF-7: agregar productos al carrito.
+- RF-8: calcular subtotal y total.
+- RF-9: descontar stock luego de una venta.
+- RF-10: registrar ventas.
+- RF-11: consultar el historial.
+
+Los requerimientos no funcionales presentan la siguiente situación:
+
+- Interfaz fácil de utilizar: cumplido de manera visual.
+- Respuesta rápida: cumplido en el entorno local.
+- Conservación mediante almacenamiento local: cumplido mediante `localStorage`.
+- Compatibilidad con navegadores modernos: prevista y utilizada en HTML5, CSS3 y JavaScript.
+
+
+### 4.5 Estimación de avance en Curva S al cierre del Hito 4
+
+La curva S es una estimación retrospectiva del estado del prototipo, la documentación, la revisión
+del repositorio y el diseño técnico al cierre del Hito 4. No representa horas ni porcentajes
+semanales medidos. Mantiene la escala común de doce semanas y marca el Hito 4 como la etapa de
+cierre del prototipo inicial. La integración PHP/MySQL continúa como trabajo posterior del Hito 5.
+
+
+Avance acumulado estimado del proyecto:
+
+| Semana | Actividad principal                        | Avance estimado acumulado |
+|:------:|:------------------------------------------:|:-------------------------:|
+| 1      | Formación del equipo y planificación       | 5%                        |
+| 2      | Análisis de requerimientos                 | 15%                       |
+| 3      | Diseño preliminar                          | 20%                       |
+| 4      | Diseño técnico y base de datos inicial     | 30%                       |
+| 5      | Desarrollo del módulo de productos         | 50%                       |
+| 6      | Desarrollo de ventas y stock               | 75%                       |
+| 7      | Integración de interfaz y módulos          | 88%                       |
+| 8      | Revisión de GitHub y pruebas del prototipo | 92%                       |
+| 9      | Hito 4: correcciones y documentación       | 92%                       |
+| 10     | Hito 5: integración PHP y MySQL            | Progreso posterior        |
+| 11     | Hito 5/6: pruebas y correcciones           | Progreso posterior        |
+| 12     | Hito 6: presentación final                 | 100% previsto             |
+
+
+#### Curva S al cierre del Hito 4
+
+```mermaid
+xychart-beta
+    title "Avance acumulado hasta el Hito 4"
+    x-axis "Semana" [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    y-axis "Avance (%)" 0 --> 100
+    line [5, 15, 20, 30, 50, 75, 88, 92, 92]
+```
+
+
+Avance estimado por componente:
+
+- Planificación y requerimientos: 100%.
+- Diseño preliminar de la interfaz: 100%.
+- Diseño técnico y modelo SQL: 90%.
+- Gestión de productos: 100%.
+- Gestión de ventas y stock local: 100%.
+- Historial y reportes: 95%.
+- Proveedores y pedidos: 90%.
+- Caja: 85%.
+- Revisión de GitHub: 100%.
+- Integración frontend-base de datos: 20%.
+- Seguridad y autenticación real: 80%.
+- Pruebas automatizadas: 10%.
+
+
+#### Avance general estimado al finalizar el Hito 4
+
+```mermaid
+pie showData
+    title Avance del proyecto al cierre del Hito 4
+    "Completado" : 92
+    "Restante" : 8
+```
+
+El porcentaje representa el avance del prototipo académico y la documentación al cierre del
+Hito 4. Posteriormente se incorporó el backend PHP y la integración con MySQL.
+
+
+### 4.6 Resultados del Hito 4
+
+Como resultado del Hito 4 se definió la arquitectura actual del sistema, se documentaron los
+módulos principales, se revisó el repositorio de GitHub y se verificó el estado del prototipo.
+También se identificaron las relaciones entre usuarios, ventas y productos y se corrigió la
+denominación de la base de datos utilizada en el proyecto.
+
+El prototipo demuestra que las operaciones fundamentales pueden ejecutarse en un navegador:
+registrar productos, realizar ventas, actualizar stock, consultar historial, generar reportes,
+administrar proveedores y pedidos y gestionar la caja.
+
+Al momento del Hito 4 estaba pendiente la integración activa con MySQL. Esta integración fue
+incorporada posteriormente mediante PHP, PDO y una API compartida por los módulos principales.
+
+<a id="hito-5-integracion-tecnica-gestion-y-seguimiento"></a>
+## Hito 5 — Integración técnica, gestión y seguimiento
+
+### Implementación técnica PHP + MySQL
+
+El prototipo fue integrado con un backend PHP y una base de datos MySQL mediante PDO.
+Las operaciones principales ya utilizan una API ubicada en `backend/api.php`.
+
+
+#### Archivos incorporados
+
+- `backend/config.php`: configuración de conexión.
+- `backend/db.php`: creación y reutilización del objeto PDO.
+- `backend/api.php`: API para autenticación, productos, ventas, proveedores, pedidos y caja.
+- `backend/setup.php`: instalación inicial de tablas y usuarios.
+- `frontend/js/api.js`: cliente JavaScript de la API.
+
+
+#### Tablas adicionales
+
+- proveedores.
+- pedidos.
+- detalle_pedidos.
+- movimientos_caja.
+
+
+#### Instalación con XAMPP
+
+1. Copiar la carpeta del proyecto dentro de `C:\xampp\htdocs`.
+2. Iniciar Apache y MySQL desde el Panel de Control de XAMPP.
+3. Abrir `http://localhost/Proyecto-Lorenzo-Administrate-Tu-Kiosco/backend/setup.php`.
+4. Abrir `frontend/login.html` desde el servidor local.
+
+
+#### Usuarios creados por la instalación
+
+- Administrador: `admin` / `admin123`.
+- Vendedor: `vendedor` / `vendedor123`.
+
+
+Las contraseñas se almacenan mediante `password_hash()` y se verifican con `password_verify()`.
+La sesión se controla desde PHP. Las operaciones críticas utilizan transacciones y bloqueos
+de registros cuando corresponde.
+
+
+#### Migración del almacenamiento
+
+- Productos: persistidos en MySQL.
+- Ventas y detalles: persistidos en MySQL.
+- Usuarios: persistidos en MySQL.
+- Proveedores: persistidos en MySQL.
+- Pedidos y detalles: persistidos en MySQL.
+- Aperturas y cierres de caja: persistidos en MySQL.
+- Calculadora: conserva su historial local como utilidad auxiliar.
+
+
+Los datos comerciales principales ya no se almacenan en `localStorage`. Ese almacenamiento
+solo conserva temporalmente la copia del usuario mostrada por la interfaz y el historial
+auxiliar de la calculadora.
+
+
+#### Avance de integración técnica
+
+El Hito 5 corresponde a la etapa posterior al prototipo inicial documentado en el Hito 4.
+Su finalidad es convertir el frontend local en una aplicación persistente y centralizada.
+
+
+Avance acumulado del Hito 5:
+
+| Semana | Actividad principal                       | Avance acumulado |
+|:------:|:-----------------------------------------:|:----------------:|
+| 10     | Diseño e implementación del backend PHP   | 96%              |
+| 11     | Conexión de módulos principales con MySQL | 98%              |
+
+El Hito 5 no reinicia el avance del proyecto: continúa desde el 92% registrado al finalizar
+el Hito 4. Los porcentajes posteriores representan integración adicional, no contenido nuevo
+completamente independiente.
+
+
+##### Continuidad del avance planificado
+
+```mermaid
+xychart-beta
+    title "Continuidad del avance planificado"
+    x-axis "Etapa" ["Hito 4", "Hito 5: backend", "Hito 5: módulos", "Hito 6"]
+    y-axis "Avance (%)" 90 --> 100
+    line [92, 96, 98, 100]
+```
+
+### Diseño de base de datos y diccionario de datos
+
+
+#### Tabla `usuarios`
+
+| Campo           | Tipo         | Restricción                 | Descripción                                |
+|:---------------:|:------------:|:---------------------------:|:------------------------------------------:|
+| id              | INT          | PRIMARY KEY, AUTO_INCREMENT | Identificador único del usuario.           |
+| nombre_usuario  | VARCHAR(50)  | UNIQUE, NOT NULL            | Nombre utilizado para iniciar sesión.      |
+| contrasenia     | VARCHAR(255) | NOT NULL                    | Contraseña cifrada mediante password_hash. |
+| nombre_completo | VARCHAR(100) | NULL permitido              | Nombre visible dentro del sistema.         |
+| rol             | ENUM         | admin o vendedor            | Determina el nivel de autorización.        |
+| fecha_creacion  | DATETIME     | Valor por defecto actual    | Fecha de creación del usuario.             |
+
+
+#### Tabla `productos`
+
+| Campo          | Tipo          | Restricción                 | Descripción                         |
+|:--------------:|:-------------:|:---------------------------:|:-----------------------------------:|
+| id             | INT           | PRIMARY KEY, AUTO_INCREMENT | Identificador único del producto.   |
+| nombre         | VARCHAR(100)  | NOT NULL                    | Nombre comercial del producto.      |
+| categoria      | VARCHAR(50)   | Valor por defecto General   | Clasificación del producto.         |
+| precio         | DECIMAL(10,2) | NOT NULL                    | Precio unitario de venta.           |
+| stock          | INT           | NOT NULL, por defecto 0     | Cantidad disponible.                |
+| stock_minimo   | INT           | Por defecto 5               | Nivel mínimo de existencia.         |
+| fecha_creacion | DATETIME      | Valor por defecto actual    | Fecha de incorporación al catálogo. |
+
+
+#### Tabla `ventas`
+
+| Campo       | Tipo          | Restricción                                | Descripción                     |
+|:-----------:|:-------------:|:------------------------------------------:|:-------------------------------:|
+| id          | INT           | PRIMARY KEY, AUTO_INCREMENT                | Identificador de la venta.      |
+| usuario_id  | INT           | FOREIGN KEY a usuarios                     | Usuario que registró la venta.  |
+| fecha       | DATETIME(6)   | Valor por defecto actual con microsegundos | Fecha y hora de la venta.       |
+| subtotal    | DECIMAL(10,2) | NOT NULL                                   | Importe antes de impuestos.     |
+| iva         | DECIMAL(10,2) | NOT NULL                                   | Importe correspondiente al IVA. |
+| total       | DECIMAL(10,2) | NOT NULL                                   | Importe final cobrado.          |
+| metodo_pago | ENUM          | efectivo, tarjeta o transferencia          | Medio utilizado para pagar.     |
+
+
+#### Tabla `detalle_ventas`
+
+| Campo           | Tipo          | Restricción                 | Descripción                                   |
+|:---------------:|:-------------:|:---------------------------:|:---------------------------------------------:|
+| id              | INT           | PRIMARY KEY, AUTO_INCREMENT | Identificador del detalle.                    |
+| venta_id        | INT           | FOREIGN KEY a ventas        | Venta a la que pertenece el detalle.          |
+| producto_id     | INT           | FOREIGN KEY a productos     | Producto vendido.                             |
+| cantidad        | INT           | NOT NULL                    | Cantidad de unidades vendidas.                |
+| precio_unitario | DECIMAL(10,2) | NOT NULL                    | Precio registrado en el momento de la venta.  |
+| subtotal        | DECIMAL(10,2) | NOT NULL                    | Cantidad multiplicada por el precio unitario. |
+
+
+#### Tabla `proveedores`
+ 
+| Campo          | Tipo         | Restricción                 | Descripción                    |
+|:--------------:|:------------:|:---------------------------:|:------------------------------:|
+| id             | INT          | PRIMARY KEY, AUTO_INCREMENT | Identificador del proveedor.   |
+| nombre         | VARCHAR(100) | NOT NULL                    | Razón social o nombre visible. |
+| telefono       | VARCHAR(50)  | Opcional                    | Número de contacto.            |
+| direccion      | VARCHAR(255) | Opcional                    | Dirección del proveedor.       |
+| email          | VARCHAR(150) | Opcional                    | Correo electrónico.            |
+| fecha_creacion | DATETIME     | Valor por defecto actual    | Fecha de registro.             |
+
+
+#### Tabla `pedidos`
+
+| Campo        | Tipo          | Restricción                     | Descripción                     |
+|:------------:|:-------------:|:-------------------------------:|:-------------------------------:|
+| id           | INT           | PRIMARY KEY, AUTO_INCREMENT     | Identificador del pedido.       |
+| proveedor_id | INT           | FOREIGN KEY a proveedores       | Proveedor seleccionado.         |
+| usuario_id   | INT           | FOREIGN KEY a usuarios          | Usuario que registró el pedido. |
+| fecha        | DATETIME      | Valor por defecto actual        | Fecha del pedido.               |
+| total        | DECIMAL(10,2) | NOT NULL                        | Monto total registrado.         |
+| estado       | ENUM          | Pendiente, Entregado o Devuelto | Estado actual del pedido.       |
+
+
+#### Tabla `detalle_pedidos`
+
+| Campo       | Tipo | Restricción                 | Descripción                |
+|:-----------:|:----:|:---------------------------:|:--------------------------:|
+| id          | INT  | PRIMARY KEY, AUTO_INCREMENT | Identificador del detalle. |
+| pedido_id   | INT  | FOREIGN KEY a pedidos       | Pedido relacionado.        |
+| producto_id | INT  | FOREIGN KEY a productos     | Producto solicitado.       |
+| cantidad    | INT  | NOT NULL                    | Cantidad solicitada.       |
+
+
+#### Tabla `movimientos_caja`
+
+| Campo          | Tipo          | Restricción                                | Descripción                             |
+|:--------------:|:-------------:|:------------------------------------------:|:--------------------------------------.:|
+| id             | INT           | PRIMARY KEY, AUTO_INCREMENT                | Identificador del movimiento.           |
+| usuario_id     | INT           | FOREIGN KEY a usuarios                     | Usuario responsable.                    |
+| fecha          | DATETIME(6)   | Valor por defecto actual con microsegundos | Fecha del movimiento.                   |
+| tipo           | ENUM          | apertura o cierre                          | Tipo de movimiento.                     |
+| monto          | DECIMAL(10,2) | NOT NULL                                   | Monto inicial o final.                  |
+| monto_esperado | DECIMAL(10,2) | Opcional                                   | Monto calculado al cierre.              |
+| diferencia     | DECIMAL(10,2) | Opcional                                   | Diferencia entre monto real y esperado. |
+| estado         | ENUM          | abierta o cerrada                          | Estado de la caja.                      |
+
+
+#### Relaciones principales
+
+- usuarios - ventas: uno a muchos.
+- ventas - detalle_ventas: uno a muchos.
+- productos - detalle_ventas: uno a muchos.
+- proveedores - pedidos: uno a muchos.
+- usuarios - pedidos: uno a muchos.
+- pedidos - detalle_pedidos: uno a muchos.
+- productos - detalle_pedidos: uno a muchos.
+- usuarios - movimientos_caja: uno a muchos.
+
+### Trazabilidad entre requerimientos, diseño e implementación
+
+| Requerimiento               | Diseño técnico                   | Implementación              | Estado       |
+|:---------------------------:|:--------------------------------:|:---------------------------:|:------------:|
+| RF-1 Inicio de sesión       | Sesión PHP y tabla usuarios      | backend/api.php + login.js  | Implementado |
+| RF-2 Registrar productos    | Tabla productos y API POST       | products.create             | Implementado |
+| RF-3 Modificar productos    | Actualización por id             | products.update             | Implementado |
+| RF-4 Eliminar productos     | Eliminación por id               | products.delete             | Implementado |
+| RF-5 Nombre, precio y stock | Campos de tabla productos        | Formulario y validación     | Implementado |
+| RF-6 Buscar productos       | Consulta por nombre en frontend  | products.list y filtros     | Implementado |
+| RF-7 Carrito de compras     | Colección temporal en JavaScript | ventas.js                   | Implementado |
+| RF-8 Subtotal y total       | Cálculo antes de enviar la venta | ventas.js + API             | Implementado |
+| RF-9 Descontar stock        | UPDATE dentro de transacción SQL | sales.create                | Implementado |
+| RF-10 Registrar ventas      | ventas y detalle_ventas          | sales.create                | Implementado |
+| RF-11 Historial             | Consulta ventas y detalles       | sales.list + historial.js   | Implementado |
+| Administrador y vendedor    | Campo rol y permisos PHP         | requireAdmin y requireLogin | Implementado |
+| Stock mínimo                | Campo stock_minimo y alertas     | Dashboard y productos       | Implementado |
+| Proveedores                 | Tabla proveedores y CRUD         | providers.*                 | Implementado |
+| Pedidos                     | pedidos y detalle_pedidos        | orders.*                    | Implementado |
+| Caja                        | movimientos_caja                 | cash.open y cash.close      | Implementado |
+
+
+| Requerimiento no funcional  | Implementación técnica         | Estado       |
+|:---------------------------:|:------------------------------:|:------------:|
+| RNF-1 Interfaz intuitiva    | HTML, CSS y navegación lateral | Implementado |
+| RNF-2 Respuesta rápida      | Consultas MySQL y API local    | Implementado |
+| RNF-3 Conservación de datos | Base de datos MySQL            | Implementado |
+| RNF-4 Navegadores modernos  | HTML5, CSS3 y JavaScript       | Implementado |
+
+### Problemas técnicos encontrados y soluciones adoptadas
+
+Problema 1: La interfaz no estaba integrada con una base de datos.
+
+- Situación inicial: los módulos persistían los datos en localStorage.
+- Decisión: incorporar PHP, PDO y MySQL.
+- Solución: crear una API central y migrar productos, ventas, usuarios, proveedores,
+  pedidos y caja a consultas SQL.
+- Resultado: los datos comerciales se conservan en el servidor.
+
+
+Problema 2: La autenticación no era segura.
+
+- Situación inicial: las contraseñas se exponían en JavaScript y se codificaban con btoa.
+- Decisión: eliminar credenciales del frontend.
+- Solución: almacenar contraseñas con password_hash y verificarlas con password_verify.
+- Resultado: la API utiliza sesiones PHP y permisos en el servidor.
+
+
+Problema 3: Un producto podía venderse simultáneamente sin validar stock actual.
+
+- Situación inicial: el stock se modificaba desde JavaScript.
+- Decisión: utilizar transacciones y bloqueos de filas.
+- Solución: sales.create bloquea cada producto, verifica disponibilidad y actualiza stock
+  antes de confirmar la venta.
+- Resultado: se aplica commit solo si todos los datos son válidos.
+
+
+Problema 4: Los pedidos alteraban el stock mediante operaciones separadas.
+
+- Situación inicial: cambiar estados ejecutaba sumas y restas directamente desde el navegador.
+- Decisión: centralizar el cambio de estado en el backend.
+- Solución: orders.status compara el estado anterior y ejecuta el ajuste correspondiente
+  dentro de una transacción.
+- Resultado: evita cambios arbitrarios y mantiene coherencia entre pedido y producto.
+
+
+Problema 5: Los nombres de base de datos eran inconsistentes en la documentación.
+
+- Situación inicial: se mencionaban kiosco_db y venta_productos.
+- Decisión: adoptar los nombres reales del archivo SQL.
+- Solución: utilizar kioscosys y detalle_ventas.
+- Resultado: el diseño y la documentación son coherentes.
+
+
+Problema 6: No existía un registro verificable del estado del repositorio.
+
+- Situación inicial: la documentación no describía explícitamente los cambios publicados.
+- Decisión: realizar una revisión del historial de Git.
+- Solución: registrar la rama main, el remoto origin y las confirmaciones principales.
+- Resultado: existe trazabilidad entre desarrollo y los hitos.
+
+
+Problema 7: El proyecto dependía de PHP y MySQL pero no tenía instrucciones claras.
+
+- Situación inicial: no existía una guía de instalación técnica.
+- Decisión: incluir un procedimiento con XAMPP.
+- Solución: agregar setup.php y documentar su ejecución.
+- Resultado: las tablas y usuarios pueden crearse mediante una única instalación inicial.
+
+### Decisiones vigentes y limitaciones conocidas
+
+- La prueba funcional e integración con XAMPP y MySQL se completó el 24–25/11/2026; sus
+  resultados y límites se documentan en el Hito 6.
+- Las credenciales actuales de [backend/config.php](./backend/config.php) funcionaron en este
+  XAMPP local. En otros entornos deben configurarse según las credenciales de destino.
+- Los movimientos de caja actualmente consideran las ventas en efectivo registradas desde
+  la apertura y excluyen tarjeta y transferencia.
+- Las tablas proveedores, pedidos y movimientos_caja deben mantenerse sincronizadas con
+  futuras modificaciones de la API.
+- La calculadora continúa usando localStorage porque es una utilidad auxiliar y no forma
+  parte de la persistencia administrativa principal.
+- No se ejecutaron pruebas de carga, concurrencia multiusuario ni despliegue en producción.
+
+### Gestión, planificación y seguimiento del proyecto
+
+#### 5.1 WBS: Estructura de Desglose del Trabajo
+
+La siguiente WBS corresponde al proyecto completo y mantiene la relación entre los entregables,
+los requerimientos y los paquetes de trabajo. La numeración permite identificar cada paquete
+durante la planificación y el seguimiento.
+
+
+| Código | Paquete de trabajo      | Entregable                | Requerimientos relacionados | Criterio de finalización                                                                 |
+|:------:|:-----------------------:|:-------------------------:|:---------------------------:|:----------------------------------------------------------------------------------------:|
+| 1.0    | Planificación general   | Alcance y cronograma      | Objetivos académicos        | Alcance aprobado y actividades identificadas                                             |
+| 1.1    | Formación del equipo    | Roles y responsabilidades | Organización                | Integrantes y funciones registrados                                                      |
+| 1.2    | Relevamiento            | Análisis del problema     | Alcance inicial             | Necesidades y usuarios documentados                                                      |
+| 1.3    | Requerimientos          | Lista RF y RNF            | RF-1 a RF-11                | Requerimientos descritos y trazables                                                     |
+| 2.0    | Diseño del sistema      | Documento técnico         | RF-1 a RF-11                | Arquitectura, módulos y diagramas definidos                                              |
+| 2.1    | Diseño de interfaz      | Páginas HTML y navegación | RNF-1 y RNF-4               | Recorridos principales operativos                                                        |
+| 2.2    | Diseño técnico          | Arquitectura y API        | RNF-2 y RNF-3               | Componentes y responsabilidades documentados                                             |
+| 2.3    | Modelo de datos         | Base MySQL y diccionario  | RF-5, RF-9, RF-10 y módulos ampliados | Tablas, relaciones y restricciones creadas                                     |
+| 3.0    | Desarrollo del frontend | Aplicación web            | RF-1 a RF-11                | Interfaz completa sin errores críticos                                                   |
+| 3.1    | Login y sesiones        | Acceso por usuario        | RF-1                        | Usuario autenticado mediante PHP                                                         |
+| 3.2    | Productos               | CRUD de productos         | RF-2 a RF-6                 | Alta, consulta, modificación y baja verificadas                                          |
+| 3.3    | Ventas                  | Carrito y venta final     | RF-7 a RF-10                | Venta registrada y stock actualizado                                                     |
+| 3.4    | Historial y reportes    | Consultas y gráficos      | RF-11                       | Datos cargados desde MySQL                                                               |
+| 3.5    | Proveedores y pedidos   | Proveedores, pedidos y movimientos de stock | Alcance ampliado; RF-9 | Proveedores y estados de pedido persistidos y stock actualizado al entregar |
+| 3.6    | Caja y calculadora      | Cierre de caja y apoyo    | Alcance ampliado            | Operaciones persistidas o clasificadas como auxiliares                                   |
+| 4.0    | Desarrollo del backend  | API PHP                   | RNF-2 y RNF-3               | Endpoints probados y protegidos                                                          |
+| 4.1    | Configuración PDO       | Conexión MySQL            | RNF-3                       | Conexión configurada y reutilizable                                                      |
+| 4.2    | Sesiones y permisos     | Roles                     | RF-1                        | Sesiones servidor y requireAdmin operativos                                              |
+| 4.3    | Transacciones           | Ventas y pedidos          | RF-9 y RF-10                | Commit o rollback probado                                                                |
+| 4.4    | Instalación             | Script setup              | RNF-3                       | Tablas y usuarios iniciales creados                                                      |
+| 5.0    | Gestión del repositorio | Código publicado          | Publicación en GitHub       | Rama main actualizada y README completo                                                  |
+| 5.1    | Control de cambios      | Commits                   | Publicación en GitHub       | Cambios identificados por confirmaciones                                                 |
+| 5.2    | Evidencias              | Archivos y documentación  | Hitos 1 a 6                 | Evidencia disponible y verificable                                                       |
+| 6.0    | Pruebas y verificación  | Casos de prueba           | RNF-1 a RNF-4               | Casos ejecutados con resultados registrados                                              |
+| 6.1    | Prueba funcional        | Demostración              | RF-1 a RF-11                | Recorrido principal exitoso                                                              |
+| 6.2    | Prueba de integración   | Frontend-API-SQL          | RF-9, RF-10 y RF-11         | Datos persistidos sin inconsistencias                                                    |
+| 6.3    | Prueba de seguridad     | Sesiones y permisos       | RF-1                        | Acceso no autorizado rechazado                                                           |
+| 6.4    | Registro de errores     | Incidentes                | Todos                       | Problemas conocidos documentados                                                         |
+| 7.0    | Cierre académico        | Entrega final por correo  | Todos                       | Paquete final enviado y demostración funcional disponible                                |
+| 7.1    | Curva S final           | Seguimiento               | Todos                       | Línea base planificada y avance real semanal respaldado por evidencia                    |
+| 7.2    | Entrega final           | Paquete del proyecto enviado por correo | Todos         | Envío final realizado y confirmado                                                       |
+
+
+Relación entre los paquetes principales y sus entregables:
+
+- 1.0–1.3 corresponden a los Hitos 1 a 3.
+- 2.0–2.3 corresponden al Hito 4.
+- 3.0–4.4 corresponden al Hito 5.
+- 5.0–7.2 corresponden a la organización, documentación y cierre del Hito 6.
+
+
+#### 5.2 Diccionario de la WBS y seguimiento de tareas
+
+Los siguientes registros representan la planificación y el estado verificable. El equipo confirma
+que los roles y responsables se mantienen y que cada integrante realizó sus tareas, con colaboración
+ocasional entre todos. Se realizaron 18 clases de 4 horas; para el seguimiento se adopta una
+estimación redondeada de 2,8 horas de trabajo del proyecto por integrante y clase asistida. La
+asistencia permite estimar el esfuerzo global e individual, pero no distribuirlo entre paquetes
+WBS sin un registro por tarea.
+
+| Integrante           | Clases asistidas   | Estimación adoptada      | Esfuerzo aproximado |
+|:--------------------:|:------------------:|:------------------------:|:-------------------:|
+| Mateo Torps          | 14                 | 2,8 h/clase              | 39,2 h              |
+| Lucas Pirola         | 7                  | 2,8 h/clase              | 19,6 h              |
+| Yoel Silva           | 11                 | 2,8 h/clase              | 30,8 h              |
+|:--------------------:|:------------------:|:------------------------:|:-------------------:|
+| **Total del equipo** | **32 asistencias** | **2,8 h por asistencia** | **89,6 h-persona**  |
+
+El cálculo multiplica las asistencias por 2,8 horas, el valor redondeado solicitado por el equipo.
+El rango informado originalmente (2,5–3 h por clase) equivale a 80–96 horas-persona; 89,6 h es
+la estimación puntual, no una medición. Las horas por paquete y tarea no se desglosaron y permanecen
+“Por confirmar” en el diccionario. Fuente: información del equipo del 25/11/2026.
+
+
+| Código | Tarea y resultado esperado                                         | Responsable    | Estimación | Plazo previsto | Dependencias | Estado y avance |
+|:------:|:------------------------------------------------------------------:|:--------------:|:----------:|:--------------:|:------------:|:---------------:|
+| 1.1    | Definir integrantes y roles. Registrar la distribución del equipo. | Mateo Torps, Yoel Silva y Lucas Pirola | 3 h | 01/06/2026–07/06/2026 | Ninguna | Completada — 100% |
+| 1.2    | Relevar necesidades de usuarios y problema detectado.              | Yoel Silva     | 4 h | 01/06/2026–08/06/2026   | 1.1 | Completada — 100% |
+| 1.3    | Documentar RF y RNF.                                               | Todo el equipo | 5 h | 08/06/2026–15/06/2026   | 1.2 | Completada — 100% |
+| 2.1    | Diseñar las páginas e interfaces principales.                      | Yoel Silva     | 10 h | 15/06/2026–29/06/2026  | 1.3 | Completada — 100% |
+| 2.2    | Diseñar arquitectura técnica y diagramas.                          | Mateo Torps y Lucas Pirola | 8 h | 29/06/2026–06/07/2026 | 1.3 | Completada — 100% |
+| 2.3    | Diseñar tablas y relaciones MySQL.                                 | Lucas Pirola   | 8 h | 29/06/2026–13/07/2026   | 2.2 | Completada — 100% |
+| 3.1    | Implementar login y sesión.                                        | Lucas Pirola y Mateo Torps | 10 h | 24/11/2026 | 2.2 y 4.2 | Completada — 100% |
+| 3.2    | Conectar CRUD de productos a MySQL.                                | Lucas Pirola y Mateo Torps | 12 h | 24/11/2026 | 4.1 | Completada — 100% |
+| 3.3    | Integrar ventas y actualización de stock.                          | Lucas Pirola   | 12 h | 24/11/2026 | 3.2 y 4.3 | Completada — 100% |
+| 3.4    | Conectar historial y reportes.                                     | Mateo Torps    | 10 h | 24/11/2026 | 3.3 | Completada — 100% |
+| 3.5    | Integrar proveedores y pedidos.                                    | Lucas Pirola   | 10 h | 24/11/2026 | 2.3 y 4.3 | Completada — 100% |
+| 3.6    | Conectar caja y conservar calculadora auxiliar.                    | Mateo Torps    | 8 h | 24/11/2026 | 4.1 y 3.3 | Completada — 100% |
+| 4.1    | Configurar conexión PDO.                                           | Lucas Pirola   | 5 h | 24/11/2026 | PHP y MySQL instalados | Completada — 100% |
+| 4.2    | Implementar sesiones y permisos.                                   | Lucas Pirola   | 8 h | 24/11/2026 | 4.1 | Completada — 100% |
+| 4.3    | Implementar transacciones críticas.                                | Lucas Pirola   | 10 h | 24/11/2026 | 4.1 y 2.3 | Completada — 100% |
+| 4.4    | Crear script de instalación.                                       | Lucas Pirola   | 4 h | 24/11/2026 | 2.3 | Completada — 100% |
+| 5.1    | Registrar cambios mediante Git.                                    | Mateo Torps    | 4 h | 24/11/2026 | 3.0 y 4.0 | En ejecución — 80% |
+| 5.2    | Completar evidencias del proyecto.                                 | Todo el equipo | 6 h | 24/11/2026–30/11/2026 | Hitos 1 a 5 | En ejecución — 85% |
+| 6.1    | Ejecutar recorrido funcional.                                      | Todo el equipo | 6 h | 01/12/2026–03/12/2026 | 3.0 y 4.0 | Completada — 100% (pruebas adelantadas al 25/11) |
+| 6.2    | Ejecutar integración frontend-API-SQL.                             | Lucas Pirola y Mateo Torps | 8 h | 01/12/2026–03/12/2026 | 6.1 | Completada — 100% (pruebas adelantadas al 25/11) |
+| 6.3                                                                         | Verificar autenticación y permisos. | Lucas Pirola | 4 h | 01/12/2026–03/12/2026 | 4.2 | Completada — 100% (pruebas adelantadas al 25/11) |
+| 6.4    | Registrar errores conocidos.                                       | Todo el equipo | 3 h | 01/12/2026–05/12/2026 | 6.1 a 6.3 | Completada — 100% (correcciones y resultados documentados) |
+| 7.1    | Actualizar Curva S final con avance real.                          | Mateo Torps    | 3 h | 05/12/2026–07/12/2026 | 6.1 a 6.4 | Bloqueada — faltan porcentajes reales por semana y paquete |
+| 7.2    | Preparar y enviar la entrega final por correo.                     | Todo el equipo | 8 h | 07/12/2026–10/12/2026 | 7.1 | Pendiente de confirmación del envío |
+
+##### Evidencias y desviaciones del diccionario WBS
+
+|Código| Horas reales    | Evidencia                         | Desviaciones                                                                                                                  |
+|:----:|:---------------:|:---------------------------------:|:-----------------------------------------------------------------------------------------------------------------------------:|
+| 1.1  | Por confirmar   | Hito 1 del README                 | Sin desviación relevante registrada                                                                                           |
+| 1.2  | Por confirmar   | Hito 1 del README                 | Sin desviación relevante registrada                                                                                           |
+| 1.3  | Por confirmar   | Hito 3 del README                 | Sin desviación relevante registrada                                                                                           |
+| 2.1  | Por confirmar   | `frontend/*.html` y `estilos.css` | Ajustes visuales posteriores                                                                                                  |
+| 2.2  | Por confirmar   | Hito 4 del README                 | Sin desviación relevante registrada                                                                                           |
+| 2.3  | Por confirmar   | `bd/kioscosys.sql`                | Se agregaron tablas durante el Hito 5                                                                                         |
+| 3.1  | Por confirmar   | `backend/api.php`, `login.js` y paneles por rol | Login válido e inválido, cierre de sesión y permisos admin/vendedor verificados en interfaz y API               |
+| 3.2  | Por confirmar   | `products.*` y `productos.js`     | Alta, edición, validaciones, permisos y baja probados; registros de auditoría retirados y datos iniciales restaurados         |
+| 3.3  | Por confirmar   | `sales.create` y `ventas.js`      | Venta desde interfaz, descuento persistido, rechazo por falta de stock y rollback verificados; concurrencia pendiente         |
+| 3.4  | Por confirmar   | `sales.list`, `historial.js` y `reportes.js` | Historial, filtros de fecha, gráficos y exportaciones CSV recorridos                                               |
+| 3.5  | Por confirmar   | `providers.*`, `orders.*` y `compras.js` | CRUD de proveedores, creación de pedido, entrega, devolución y reversión con stock insuficiente verificados            |
+| 3.6  | Por confirmar   | `cash.*`, `caja.js` y `calculadora.js` | Apertura/cierre desde interfaz, conciliación de caja, calculadora e historial/exportación verificados                    |
+| 4.1  | Por confirmar   | `backend/config.php` y `db.php`   | Conexión y setup verificados en XAMPP                                                                                         |
+| 4.2  | Por confirmar   | Login action y `requireAdmin`     | Login, cierre de sesión, roles y restricción de permisos probados en interfaz y API                                           |
+| 4.3  | Por confirmar   | `sales.create` y `orders.status`  | Transacciones de venta y pedidos verificadas; reversión protegida ante stock insuficiente; concurrencia pendiente             |
+| 4.4  | Por confirmar   | `backend/setup.php`               | Instalación ejecutada correctamente                                                                                           |
+| 5.1  | Por confirmar   | Cambios locales pendientes        | No se realizó push sin autorización                                                                                           |
+| 5.2  | Por confirmar   | README y repositorio              | Fecha de entrega por definir                                                                                                  |
+| 6.1  | Por confirmar   | Recorrido UI/API registrado en Hito 6 | Ejecutado 24–25/11; esfuerzo global estimado en 89,6 h-persona, sin reparto por paquete                                   |
+| 6.2  | Por confirmar   | Resultados UI/API/SQL registrados en Hito 6 | Ejecutado 24–25/11; no incluye carga ni concurrencia multiusuario                                                   |
+| 6.3  | Por confirmar   | Login admin/vendedor, login inválido, logout y permiso denegado | Verificado 24–25/11; horas no asignadas individualmente a este paquete                          |
+| 6.4  | Por confirmar   | Incidencias de precisión temporal y reversión de pedidos, con correcciones verificadas | Documentado en Hito 6; horas no asignadas individualmente a este paquete |
+| 7.1  | Por confirmar   | Curva S estimada en 5.4           | Curva retrospectiva no medida; el avance semanal real no está registrado                                                      |
+| 7.2  | Por confirmar   | Entrega final por correo          | Envío no confirmado; fecha por confirmar                                                                                      |
+
+
+##### Criterios generales de avance
+
+- 0%: tarea no iniciada.
+- 25%: diseño o análisis realizado.
+- 50%: implementación principal iniciada o parcialmente verificable.
+- 75%: módulo integrado y pendiente de pruebas completas.
+- 90%: implementación realizada; falta validación en el entorno objetivo.
+- 100%: resultado probado y respaldado por evidencia.
+
+Los porcentajes de ejecución de las pruebas se respaldan con los resultados del Hito 6. El equipo
+confirmó que las fechas planificadas son válidas. Las horas reales por persona/tarea y la serie
+semanal de avance real no se pueden reconstruir por paquete a partir del esfuerzo agregado.
+
+
+#### 5.3 Organización del equipo
+
+| Rol                  | Integrante   | Responsabilidades                                        | Tareas principales                                          |
+|:--------------------:|:------------:|:--------------------------------------------------------:|:-----------------------------------------------------------:|
+| Líder de proyecto    | Torps Mateo  | Planificación, coordinación, documentación y seguimiento | README, gestión del repositorio, integración de entregables |
+| Analista y diseñador | Silva Yoel   | Relevamiento, requerimientos y diseño visual             | Alcance, interfaces, usabilidad y validación funcional      |
+| Desarrollador        | Pirola Lucas | Programación, backend y base de datos                    | PHP, MySQL, PDO, transacciones y lógica crítica             |
+
+
+##### Integración y responsabilidades compartidas
+
+- Mateo coordina entregas, documentación y presentación.
+- Yoel valida que las pantallas correspondan a los requerimientos.
+- Lucas implementa la lógica técnica y mantiene coherencia entre API y SQL.
+- Las ventas, pruebas de integración y cierre del README son responsabilidad compartida.
+- El equipo confirma que cada integrante realizó sus tareas y que hubo colaboración ocasional
+  entre todos; no se atribuyen horas individuales sin un registro verificable.
+- En ausencia de evidencia propia en Git, las tareas individuales deberán respaldarse con
+  capturas, archivos o commits registrados por cada integrante.
+
+
+##### Registro de actividades verificables
+
+- Sesiones de trabajo en clase (18, todas en 2026): 04/05, 11/05, 18/05; 01/06, 08/06, 22/06,
+  29/06; 06/07, 13/07; 10/08, 31/08; 07/09, 14/09; 05/10, 19/10, 26/10; 02/11 y 16/11.
+- Asistencia declarada: Mateo Torps, 14 clases; Lucas Pirola, 7; Yoel Silva, 11.
+- No hubo reuniones aparte de las clases; el trabajo y la coordinación se realizaron durante ellas.
+- 06/07/2026: se registraron commits de documentación y análisis computacional.
+- 13/07/2026: se incorporaron cambios de frontend, JavaScript, SQL y calculadora.
+- 15/07/2026: se registraron nuevos archivos y modificaciones de módulos.
+- 10/08/2026: se actualizaron la documentación y los archivos del proyecto.
+- 24/11/2026: se incorporó la integración PHP/MySQL y se actualizó la documentación técnica.
+
+
+El historial público disponible registra todas las confirmaciones existentes con el autor
+`Matesitoo`; por ello, no se asignan commits individuales a Yoel Silva ni a Lucas Pirola. El equipo
+confirmó la distribución de roles descrita arriba y la colaboración ocasional; esa confirmación se
+registra como declaración del equipo, no como atribución individual de commits.
+
+
+##### Reuniones y acuerdos
+
+- No hubo reuniones separadas: el trabajo y la coordinación se realizaron durante las clases.
+- No se generaron actas de reuniones independientes.
+
+
+##### Problemas organizativos y acciones correctivas
+
+- Problema: participación individual no identificable en el historial Git.
+- Acción: configurar el nombre y correo de Git en cada equipo.
+- Limitación documental: el esfuerzo total aproximado es 89,6 horas-persona, pero no se distribuye
+  entre tareas WBS por falta de un registro de horas por paquete.
+- No se registraron reuniones separadas ni actas; el trabajo se coordinó en clase.
+- Las pruebas funcionales y visuales del alcance solicitado se completaron y se documentan en Hito 6.
+
+
+#### 5.4 Seguimiento de la planificación
+
+##### Diagrama de Gantt actualizado
+
+| Código WBS | Actividad                                 | Semanas programadas |
+|:----------:|:-----------------------------------------:|:-------------------:|
+| 1.0–1.1    | Planificación y equipo                    | 1                   |
+| 1.2–1.3    | Relevamiento y requerimientos             | 2                   |
+| 2.1        | Diseño de interfaz                        | 3                   |
+| 2.2–2.3    | Arquitectura y base de datos              | 4                   |
+| 3.2        | Desarrollo de productos                   | 5                   |
+| 3.3        | Ventas y stock                            | 6                   |
+| 3.4–3.6    | Historial, reportes y módulos adicionales | 7                   |
+| 2.0        | Revisión del Hito 4                       | 8–9                 |
+| 4.1–4.4    | Backend PHP y MySQL                       | 10                  |
+| 5.0–5.2    | Repositorio y evidencias                  | 10–12               |
+| 6.1–6.4    | Pruebas y correcciones                    | 11                  |
+| 7.1–7.2    | Cierre y entrega final                    | 12                  |
+
+El equipo confirma que la planificación base es válida. Las sesiones reales de trabajo se
+realizaron entre el 04/05 y el 16/11/2026 (18 clases; fechas detalladas en 5.3), pero no se
+asignaron a paquetes WBS específicos. Las pruebas del Hito 6 se adelantaron al 24–25/11/2026.
+Por ello se conservan las semanas planificadas y se registran aparte las fechas reales conocidas,
+sin atribuir sesiones a tareas concretas.
+
+
+##### Curva S planificada y estimación retrospectiva
+
+| Semana | Planificado | Estimación del avance (no medida)          |
+|:------:|:-----------:|:------------------------------------------:|
+| 1      | 5%          | 5%                                         |
+| 2      | 15%         | 15%                                        |
+| 3      | 20%         | 20%                                        |
+| 4      | 30%         | 30%                                        |
+| 5      | 50%         | 50%                                        |
+| 6      | 75%         | 75%                                        |
+| 7      | 88%         | 88%                                        |
+| 8      | 92%         | 92%                                        |
+| 9      | 92%         | 92%                                        |
+| 10     | 96%         | 96%                                        |
+| 11     | 98%         | 98%                                        |
+| 12     | 100%        | 98% al 25/11; entrega por correo pendiente |
+
+La columna retrospectiva reutiliza como aproximación la curva histórica del documento y los estados
+finales comprobados; no es una medición semanal ni evidencia de avance por paquete. El equipo indicó
+que no recuerda porcentajes fiables. Las 18 fechas de clase y el esfuerzo estimado se registran en
+5.3; el 100% queda condicionado al envío final por correo. Esta curva se presenta como estimación,
+no como avance real certificado.
+
+
+##### Justificación de desviaciones
+
+- Las semanas 10 y 11 se incorporaron posteriormente a la planificación académica original.
+- Las pruebas del Hito 6 se adelantaron al 24–25/11 respecto del plazo planificado para las semanas
+  11–12; sus resultados se registran en este documento.
+- El README y el diseño técnico crecieron después del prototipo, por lo que parte del trabajo
+  del Hito 5 se realizó fuera del cronograma original.
+- Se agregaron módulos no previstos inicialmente, como proveedores, pedidos, caja y calculadora.
+- El equipo confirmó que las fechas planificadas son válidas. Las fechas de clase son conocidas,
+  pero no hay desglose del avance por paquete para calcular porcentajes reales semanales.
+
+
+##### Tareas atrasadas y actividades críticas
+
+- Completado: instalación de la base y conexión PHP/MySQL en XAMPP.
+- Completado: recorrido funcional e integración de los módulos indicados en Hito 6.
+- Sin tareas técnicas pendientes reportadas por el equipo.
+- Pendiente solo como información de seguimiento: distribuir la estimación de 89,6 horas-persona
+  entre tareas WBS. Los porcentajes de la curva son una estimación retrospectiva, no mediciones.
+
+
+##### Registro de riesgos y problemas
+
+| ID  | Riesgo o problema               | Impacto   | Probabilidad | Acción correctiva                   | Estado                                                                              |
+|:---:|:-------------------------------:|:---------:|:------------:|:-----------------------------------:|:-----------------------------------------------------------------------------------:|
+| R1  | PHP o MySQL no instalados       | Alta      | Media        | Instalar XAMPP y ejecutar setup.php | Resuelto en el entorno de prueba                                                    |
+| R2  | Credenciales MySQL distintas en otro entorno | Media       | Media | Configurar backend/config.php para el entorno de destino | Verificado con configuración local XAMPP; otros entornos no probados |
+| R3  | Contraseña y sesión incorrectas | Alta      | Media        | Login válido/inválido, logout y permisos por rol | Verificado en XAMPP                                                    |
+| R4  | Inconsistencia de stock bajo concurrencia multiusuario | Alta | Baja | Pruebas transaccionales realizadas; carga concurrente no probada | Limitación de pruebas, no reportada como pendiente por el equipo |
+| R5  | Caja no coincidente con ventas  | Media     | Media        | Conciliación de apertura/cierre y caso de misma marca de segundo | Verificado en XAMPP; diferencia cero en el caso límite |
+| R6  | Commits sin autoría individual  | Media     | Media        | Registrar futuras contribuciones con cuentas propias si se requiere atribución Git | Roles y colaboración confirmados por el equipo; commits no individualizados |
+| R7  | No se realizaron reuniones separadas | Baja | Baja         | El trabajo y la coordinación se hicieron en clase | No aplica; no hubo reuniones ni actas independientes                  |
+| R8  | Chart.js no disponible sin conexión a Internet | Media | Media | Informar la falta de conexión y mantener disponibles el resumen y la exportación CSV | Mitigación documentada; funcionamiento sin conexión no probado |
+
+
+##### Planificación de actividades restantes
+
+1. Completado: iniciar Apache/MySQL en XAMPP y ejecutar `backend/setup.php`.
+2. Completado: comprobar login, permisos, venta, inventario, pedidos y caja desde interfaz/API.
+3. Completado: verificar módulos, filtros, reportes, exportaciones y persistencia; véase Hito 6.
+4. Sin pendientes técnicos reportados por el equipo.
+5. Seguimiento documental parcial: se registraron las 18 clases y 89,6 horas-persona estimadas;
+   falta el desglose por tarea y el avance real semanal.
+6. No hubo reuniones separadas; el trabajo y la coordinación se realizaron en clases.
+7. Enviar el paquete final por correo según el proceso de entrega del equipo; el envío aún no se confirmó.
+
+<a id="hito-6-pruebas-correcciones-y-cierre"></a>
+## Hito 6 — Pruebas, correcciones y cierre
+
+El Hito 6 corresponde a la verificación final del sistema integrado y a la presentación
+de resultados. Representa la comprobación de que el diseño técnico y el software funcionan
+junto con la base de datos.
+
+### Criterios de aceptación del software
+
+Entre el 24 y el 25/11/2026 se realizaron pruebas funcionales y de integración con Apache,
+PHP 8.5.13, MariaDB 10.11.19 y PDO MySQL en XAMPP. Se recorrieron los flujos desde la interfaz
+y se contrastaron los resultados persistidos en la base de datos.
+
+| Criterio                              | Resultado                           | Evidencia                                                                                                     |
+|:-------------------------------------:|:-----------------------------------:|:-------------------------------------------------------------------------------------------------------------:|
+| Aplicación ejecutable y funcional     | Verificado en entorno local         | Apache sirvió la aplicación y la API PHP se conectó a `kioscosys` en XAMPP.                                   |
+| Interfaz de usuario operativa         | Verificada en los flujos recorridos | Login y paneles por rol; productos, ventas, historial, reportes, proveedores, pedidos, caja y calculadora.    |
+| Funcionalidades principales           | Verificadas en los casos probados   | CRUD de productos y proveedores, venta, transiciones de pedido, caja, filtros, gráficos y exportaciones CSV.  |
+| Lógica de negocio real, no simulada   | Verificada                          | Ventas y pedidos afectaron inventario; stock insuficiente fue rechazado y la transacción mantuvo los datos sin cambios. |
+| Componentes correctamente integrados  | Verificado                          | Interfaz JavaScript, API PHP, PDO y MariaDB intercambiaron y persistieron datos reales.                       |
+| Base de datos operativa               | Verificada                          | `setup.php` y la migración de fechas se ejecutaron correctamente; se consultaron los resultados desde la API. |
+| Persistencia de información           | Verificada en los flujos probados   | Las altas, ediciones, ventas, pedidos y movimientos se confirmaron mediante consultas posteriores.            |
+| Validación y manejo básico de errores | Verificados                         | Login inválido, campos de producto, permisos del vendedor, stock insuficiente en venta y reversión de pedido. |
+| Demostración práctica                 | Realizada en entorno local          | Se completaron recorridos por interfaz y verificaciones API/BD; los pasos reproducibles se detallan a continuación. |
+
+#### Incidencias detectadas y correcciones
+
+- **Precisión temporal de caja:** una venta y la apertura de caja en el mismo segundo podían confundirse al
+  calcular el cierre. `ventas.fecha` y `movimientos_caja.fecha` usan ahora `DATETIME(6)`; el instalador
+  migra ambas columnas y el caso de mismo segundo se volvió a probar con diferencia cero.
+- **Reversión de pedidos entregados:** se podía marcar como devuelto un pedido cuyas unidades ya se habían
+  vendido, ocultando el faltante. La API ahora bloquea las filas de inventario durante la transición y
+  rechaza la reversión si no hay existencias suficientes, sin cambiar el stock ni el estado del pedido.
+
+Las pruebas son de integración funcional en el entorno local; no equivalen a pruebas de carga,
+concurrencia multiusuario ni despliegue en producción.
+Las nueve páginas autenticadas respondieron HTTP 200 y no produjeron errores JavaScript no
+controlados durante la comprobación de carga. Al terminar, se eliminaron únicamente los registros
+marcados para auditoría; la base quedó con los datos iniciales verificados: 5 productos,
+1 proveedor, 1 venta, 1 pedido y 2 movimientos de caja.
+
+#### Recorrido recomendado para la demostración
+
+1. Iniciar Apache y MySQL en XAMPP y abrir `frontend/login.html` desde el servidor local.
+2. Iniciar sesión como administrador o vendedor.
+3. Consultar productos; como administrador, probar su gestión.
+4. Registrar una venta y comprobar el descuento de stock y su aparición en el historial.
+5. Consultar reportes y, como administrador, crear un pedido y cambiar su estado.
+6. Abrir y cerrar la caja y revisar el resumen de movimientos.
+
+Los flujos funcionales indicados fueron recorridos desde la interfaz y sus resultados se verificaron
+en la API y la base de datos. Quedan fuera de esta evidencia las pruebas de carga, concurrencia
+multiusuario y despliegue en producción.
+
+
+### Avance planificado registrado del Hito 6 (pendiente de validar)
+
+| Semana | Actividad principal                            | Avance acumulado |
+|:------:|:----------------------------------------------:|:----------------:|
+| 10     | Integración PHP y MySQL                        | 96%              |
+| 11     | Pruebas, correcciones y documentación técnica  | 98%              |
+| 12     | Entrega final por correo y cierre del proyecto | 100% planificado |
+
+
+### Curva S
+
+La serie siguiente refleja los porcentajes planificados que ya constaban en el documento. Nuestro equipo confirmó 18 fechas de clase, asistencia
+por integrante y una estimación de 2,8 horas efectivas por clase asistida. En 5.4 se incluye una
+reconstrucción retrospectiva, separada de la curva planificada.
+
+| Semana | Avance acumulado |
+|:------:|:----------------:|
+| 1      | 5%               |
+| 2      | 15%              |
+| 3      | 20%              |
+| 4      | 30%              |
+| 5      | 50%              | 
+| 6      | 75%              |
+| 7      | 88%              |
+| 8      | 92%              | 
+| 9      | 92%              |
+| 10     | 96%              |
+| 11     | 98%              |
+| 12     | 100%             |
+
+
+#### Curva S planificada y estimación retrospectiva
+
+| Semana | Planificado | Estimacion       |
+|:------:|:-----------:|:----------------:|
+| 1      | 5%          | 5%               |
+| 4      | 30%         | 30%              |
+| 6      | 75%         | 75%              |
+| 8      | 92%         | 92%              |
+| 10     | 96%         | 96%              |
+| 12     | 100%        | 98%              |
+
+### Acceso al sistema
+
+Administrador: admin / admin123
+Vendedor: vendedor / vendedor123

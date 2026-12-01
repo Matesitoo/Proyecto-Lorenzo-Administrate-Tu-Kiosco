@@ -175,8 +175,8 @@ function mostrarHistorial() {
     for (var i = 0; i < historial.length; i++) {
         var item = historial[i];
         html += '<li>';
-        html += '<span class="operacion">' + item.operacion + '</span>';
-        html += '<span class="resultado">' + item.resultado + '</span>';
+        html += '<span class="operacion">' + escaparHTML(item.operacion) + '</span>';
+        html += '<span class="resultado">' + escaparHTML(item.resultado) + '</span>';
         html += '</li>';
     }
     lista.innerHTML = html;

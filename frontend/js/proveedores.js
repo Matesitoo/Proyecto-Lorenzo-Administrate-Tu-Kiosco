@@ -1,17 +1,27 @@
 // proveedores.js - Gestion de proveedores
 
-var proveedores = JSON.parse(localStorage.getItem('proveedores')) || [];
+var proveedores = [];
 
 document.addEventListener('DOMContentLoaded', function() {
-    mostrarProveedores();
-    agregarBotonExportarProveedores();
+    cargarProveedores();
 });
 
-function guardarProveedores() {
-    localStorage.setItem('proveedores', JSON.stringify(proveedores));
+async function cargarProveedores() {
+    try {
+        var result = await api('providers.list');
+        proveedores = result.proveedores;
+        proveedores = proveedores.map(function(p) {
+            p.id = String(p.id);
+            return p;
+        });
+        mostrarProveedores();
+        agregarBotonExportarProveedores();
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+    }
 }
 
-function agregarProveedor() {
+async function agregarProveedor() {
     var nombre = document.getElementById('provNombre').value.trim();
     var telefono = document.getElementById('provTelefono').value.trim();
     var direccion = document.getElementById('provDireccion').value.trim();
@@ -22,19 +32,19 @@ function agregarProveedor() {
         return;
     }
     
-    proveedores.push({
-        id: generarId(),
+    try {
+        await api('providers.save', {
         nombre: nombre,
         telefono: telefono,
         direccion: direccion,
-        email: email,
-        fecha: new Date().toISOString()
-    });
-    
-    guardarProveedores();
-    mostrarProveedores();
-    limpiarFormularioProveedor();
-    mostrarToast('Proveedor agregado correctamente', 'success');
+        email: email
+        });
+        await cargarProveedores();
+        limpiarFormularioProveedor();
+        mostrarToast('Proveedor agregado correctamente', 'success');
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+    }
 }
 
 function limpiarFormularioProveedor() {
@@ -46,16 +56,12 @@ function limpiarFormularioProveedor() {
 
 function eliminarProveedor(id) {
     mostrarModalConfirmacion('¿Esta seguro de eliminar este proveedor?', function() {
-        var nuevosProveedores = [];
-        for (var i = 0; i < proveedores.length; i++) {
-            if (proveedores[i].id !== id) {
-                nuevosProveedores.push(proveedores[i]);
-            }
-        }
-        proveedores = nuevosProveedores;
-        guardarProveedores();
-        mostrarProveedores();
-        mostrarToast('Proveedor eliminado', 'warning');
+        api('providers.delete', { id: id }).then(async function() {
+            await cargarProveedores();
+            mostrarToast('Proveedor eliminado', 'warning');
+        }).catch(function(error) {
+            mostrarToast(error.message, 'error');
+        });
     });
 }
 
@@ -76,14 +82,18 @@ function editarProveedor(id) {
     }
     
     mostrarModalEdicionProveedor(proveedor, function(datos) {
-        proveedores[indice].nombre = datos.nombre;
-        proveedores[indice].telefono = datos.telefono;
-        proveedores[indice].direccion = datos.direccion;
-        proveedores[indice].email = datos.email;
-        
-        guardarProveedores();
-        mostrarProveedores();
-        mostrarToast('Proveedor actualizado', 'info');
+        api('providers.save', {
+            id: id,
+            nombre: datos.nombre,
+            telefono: datos.telefono,
+            direccion: datos.direccion,
+            email: datos.email
+        }).then(async function() {
+            await cargarProveedores();
+            mostrarToast('Proveedor actualizado', 'info');
+        }).catch(function(error) {
+            mostrarToast(error.message, 'error');
+        });
     });
 }
 
@@ -101,10 +111,10 @@ function mostrarProveedores() {
     for (var i = 0; i < proveedores.length; i++) {
         var p = proveedores[i];
         html += '<tr>';
-        html += '<td>' + p.nombre + '</td>';
-        html += '<td>' + (p.telefono || '-') + '</td>';
-        html += '<td>' + (p.direccion || '-') + '</td>';
-        html += '<td>' + (p.email || '-') + '</td>';
+        html += '<td>' + escaparHTML(p.nombre) + '</td>';
+        html += '<td>' + escaparHTML(p.telefono || '-') + '</td>';
+        html += '<td>' + escaparHTML(p.direccion || '-') + '</td>';
+        html += '<td>' + escaparHTML(p.email || '-') + '</td>';
         html += '<td>';
         html += '<button class="btn-editar" onclick="editarProveedor(\'' + p.id + '\')">Editar</button>';
         html += '<button class="btn-eliminar" onclick="eliminarProveedor(\'' + p.id + '\')">Eliminar</button>';
@@ -123,7 +133,7 @@ function agregarBotonExportarProveedores() {
     
     var boton = document.createElement('button');
     boton.id = 'btnExportarProveedores';
-    boton.innerText = 'Exportar Proveedores a Excel';
+    boton.innerText = 'Exportar Proveedores a CSV';
     boton.style.cssText = 'margin-top: 15px; padding: 10px 20px; background: #8b5cf6; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;';
     
     boton.onclick = function() {
@@ -167,22 +177,22 @@ function mostrarModalEdicionProveedor(proveedor, callback) {
         
         <div style="margin-bottom:15px;">
             <label style="display:block; font-weight:500; margin-bottom:5px; color:#334155;">Nombre</label>
-            <input type="text" id="modalNombre" value="${proveedor.nombre}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+            <input type="text" id="modalNombre" value="${escaparHTML(proveedor.nombre)}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
         </div>
         
         <div style="margin-bottom:15px;">
             <label style="display:block; font-weight:500; margin-bottom:5px; color:#334155;">Telefono</label>
-            <input type="text" id="modalTelefono" value="${proveedor.telefono || ''}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+            <input type="text" id="modalTelefono" value="${escaparHTML(proveedor.telefono || '')}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
         </div>
         
         <div style="margin-bottom:15px;">
             <label style="display:block; font-weight:500; margin-bottom:5px; color:#334155;">Direccion</label>
-            <input type="text" id="modalDireccion" value="${proveedor.direccion || ''}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+            <input type="text" id="modalDireccion" value="${escaparHTML(proveedor.direccion || '')}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
         </div>
         
         <div style="margin-bottom:20px;">
             <label style="display:block; font-weight:500; margin-bottom:5px; color:#334155;">Email</label>
-            <input type="email" id="modalEmail" value="${proveedor.email || ''}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+            <input type="email" id="modalEmail" value="${escaparHTML(proveedor.email || '')}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
         </div>
         
         <div style="display:flex; gap:10px; justify-content:flex-end;">

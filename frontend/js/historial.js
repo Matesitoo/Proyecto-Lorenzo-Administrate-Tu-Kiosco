@@ -1,12 +1,30 @@
 // historial.js - Historial de ventas con filtros
 
-var ventas = JSON.parse(localStorage.getItem('ventas')) || [];
+var ventas = [];
 
 document.addEventListener('DOMContentLoaded', function() {
-    mostrarHistorial();
-    agregarFiltrosFecha();
-    agregarBotonExportar();
+    cargarVentas();
 });
+
+async function cargarVentas() {
+    try {
+        var result = await api('sales.list');
+        ventas = result.ventas.map(function(v) {
+            v.total = parseFloat(v.total);
+            v.fecha = formatearFechaVista(v.fecha);
+            v.productos = v.productos.map(function(p) {
+                p.cantidad = parseInt(p.cantidad);
+                return p;
+            });
+            return v;
+        });
+        mostrarHistorial();
+        agregarFiltrosFecha();
+        agregarBotonExportar();
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+    }
+}
 
 function mostrarHistorial(fechaInicio, fechaFin) {
     var tabla = document.getElementById('tablaHistorial');
@@ -46,13 +64,13 @@ function mostrarHistorial(fechaInicio, fechaFin) {
         var productosTexto = '';
         for (var j = 0; j < venta.productos.length; j++) {
             var p = venta.productos[j];
-            productosTexto += p.nombre + ' x' + p.cantidad + '<br>';
+            productosTexto += escaparHTML(p.nombre) + ' x' + p.cantidad + '<br>';
         }
         
         html += `
         <tr>
-            <td>${venta.fecha}</td>
-            <td>${venta.usuario || 'Anonimo'}</td>
+            <td>${escaparHTML(venta.fecha)}</td>
+            <td>${escaparHTML(venta.usuario || 'Anonimo')}</td>
             <td>${productosTexto}</td>
             <td>${formatearMoneda(venta.total)}</td>
         </tr>
@@ -128,7 +146,7 @@ function agregarBotonExportar() {
     
     var boton = document.createElement('button');
     boton.id = 'btnExportarHistorial';
-    boton.innerText = 'Exportar Historial a Excel';
+    boton.innerText = 'Exportar Historial a CSV';
     boton.style.cssText = 'margin-top: 15px; padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;';
     
     boton.onclick = function() {

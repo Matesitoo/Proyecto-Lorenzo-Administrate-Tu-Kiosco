@@ -1,23 +1,53 @@
 // compras.js - Gestion de pedidos a proveedores
 
-var pedidos = JSON.parse(localStorage.getItem('pedidos')) || [];
-var productos = JSON.parse(localStorage.getItem('productos')) || [];
-var proveedores = JSON.parse(localStorage.getItem('proveedores')) || [];
+var pedidos = [];
+var productos = [];
+var proveedores = [];
 var comprasItems = [];
 var productoSeleccionado = null;
 
 document.addEventListener('DOMContentLoaded', function() {
-    cargarProveedoresSelect();
-    mostrarCompras();
-    agregarBotonExportarCompras();
-    comprasItems = [];
-    mostrarListaCompra();
-    configurarBuscadorProductos();
+    cargarDatosCompra();
 });
 
-function guardarCompras() {
-    localStorage.setItem('pedidos', JSON.stringify(pedidos));
+async function cargarDatosCompra() {
+    try {
+        var productoResult = await api('products.list');
+        var proveedorResult = await api('providers.list');
+        var pedidoResult = await api('orders.list');
+        productos = productoResult.productos.map(function(p) {
+            p.id = String(p.id);
+            p.precio = parseFloat(p.precio);
+            p.stock = parseInt(p.stock);
+            return p;
+        });
+        proveedores = proveedorResult.proveedores.map(function(p) {
+            p.id = String(p.id);
+            return p;
+        });
+        pedidos = pedidoResult.pedidos.map(function(p) {
+            p.id = String(p.id);
+            p.total = parseFloat(p.total);
+            p.items = p.items.map(function(item) {
+                item.productoId = String(item.producto_id);
+                item.nombre = item.nombre;
+                item.cantidad = parseInt(item.cantidad);
+                return item;
+            });
+            p.proveedor_id = String(p.proveedor_id || '');
+            return p;
+        });
+        cargarProveedoresSelect();
+        mostrarCompras();
+        agregarBotonExportarCompras();
+        comprasItems = [];
+        mostrarListaCompra();
+        configurarBuscadorProductos();
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+    }
 }
+
 
 function cargarProveedoresSelect() {
     var select = document.getElementById('compraProveedor');
@@ -43,7 +73,6 @@ function configurarBuscadorProductos() {
     
     input.addEventListener('input', function() {
         var texto = this.value.toLowerCase().trim();
-        productos = JSON.parse(localStorage.getItem('productos')) || [];
         
         if (texto === '') {
             resultadosDiv.style.display = 'none';
@@ -69,7 +98,7 @@ function configurarBuscadorProductos() {
         for (var i = 0; i < encontrados.length; i++) {
             var p = encontrados[i];
             html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid #f1f5f9; cursor:pointer;" onclick="seleccionarProducto(\'' + p.id + '\')">';
-            html += '<span><strong>' + p.nombre + '</strong> - ' + formatearMoneda(p.precio) + '</span>';
+            html += '<span><strong>' + escaparHTML(p.nombre) + '</strong> - ' + formatearMoneda(p.precio) + '</span>';
             html += '<span style="font-size:0.8rem; color:#64748b;">Stock: ' + p.stock + '</span>';
             html += '</div>';
         }
@@ -86,7 +115,22 @@ function configurarBuscadorProductos() {
 }
 
 function seleccionarProducto(id) {
-    productos = JSON.parse(localStorage.getItem('productos')) || [];
+    cargarDatosProductoSeleccionado(id);
+}
+
+async function cargarDatosProductoSeleccionado(id) {
+    try {
+        var result = await api('products.list');
+        productos = result.productos.map(function(p) {
+            p.id = String(p.id);
+            p.precio = parseFloat(p.precio);
+            p.stock = parseInt(p.stock);
+            return p;
+        });
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+        return;
+    }
     
     var producto = null;
     for (var i = 0; i < productos.length; i++) {
@@ -122,11 +166,6 @@ function agregarProductoACompra() {
     
     if (isNaN(cantidad) || cantidad <= 0) {
         mostrarToast('Ingrese una cantidad valida', 'error');
-        return;
-    }
-    
-    if (cantidad > productoSeleccionado.stock) {
-        mostrarToast('Stock insuficiente. Stock disponible: ' + productoSeleccionado.stock, 'error');
         return;
     }
     
@@ -190,7 +229,7 @@ function mostrarModalEdicionItemCompra(item, callback) {
         
         <div style="margin-bottom:15px;">
             <label style="display:block; font-weight:500; margin-bottom:5px; color:#334155;">Producto</label>
-            <p style="padding:10px; background:#f1f5f9; border-radius:8px; color:#1e293b; font-weight:500;">${item.nombre}</p>
+            <p style="padding:10px; background:#f1f5f9; border-radius:8px; color:#1e293b; font-weight:500;">${escaparHTML(item.nombre)}</p>
         </div>
         
         <div style="margin-bottom:20px;">
@@ -244,7 +283,7 @@ function mostrarListaCompra() {
     for (var i = 0; i < comprasItems.length; i++) {
         var item = comprasItems[i];
         html += '<li style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid #e2e8f0;">';
-        html += '<span>' + item.nombre + ' x' + item.cantidad + '</span>';
+        html += '<span>' + escaparHTML(item.nombre) + ' x' + item.cantidad + '</span>';
         html += '<span style="display:flex; align-items:center; gap:8px;">';
         html += '<button class="btn-editar" onclick="editarItemCompra(' + i + ')" style="padding:4px 10px; font-size:12px;">Editar</button>';
         html += '<button class="btn-eliminar" onclick="eliminarItemCompra(' + i + ')" style="padding:4px 10px; font-size:12px;">X</button>';
@@ -260,140 +299,12 @@ function mostrarListaCompra() {
 // ============================================
 
 function cambiarEstadoCompra(id, nuevoEstado) {
-    var compra = null;
-    var indice = -1;
-    for (var i = 0; i < pedidos.length; i++) {
-        if (pedidos[i].id === id) {
-            compra = pedidos[i];
-            indice = i;
-            break;
-        }
-    }
-    
-    if (!compra) {
-        mostrarToast('Pedido no encontrado', 'error');
-        return;
-    }
-    
-    var estadoActual = compra.estado || 'Pendiente';
-    
-    if (estadoActual === nuevoEstado) {
-        mostrarToast('El estado ya es ' + nuevoEstado, 'info');
-        return;
-    }
-    
-    productos = JSON.parse(localStorage.getItem('productos')) || [];
-    
-    // Pendiente -> Entregado: SUMA STOCK
-    if (estadoActual === 'Pendiente' && nuevoEstado === 'Entregado') {
-        for (var j = 0; j < compra.items.length; j++) {
-            var item = compra.items[j];
-            for (var k = 0; k < productos.length; k++) {
-                if (productos[k].id === item.productoId) {
-                    productos[k].stock += item.cantidad;
-                    break;
-                }
-            }
-        }
-        localStorage.setItem('productos', JSON.stringify(productos));
-        pedidos[indice].estado = nuevoEstado;
-        guardarCompras();
-        mostrarCompras();
-        mostrarToast('Pedido marcado como Entregado. Stock actualizado (+' + compra.items.length + ' productos).', 'success');
-        return;
-    }
-    
-    // Entregado -> Devuelto: RESTA STOCK
-    if (estadoActual === 'Entregado' && nuevoEstado === 'Devuelto') {
-        for (var j = 0; j < compra.items.length; j++) {
-            var item = compra.items[j];
-            for (var k = 0; k < productos.length; k++) {
-                if (productos[k].id === item.productoId) {
-                    productos[k].stock -= item.cantidad;
-                    if (productos[k].stock < 0) productos[k].stock = 0;
-                    break;
-                }
-            }
-        }
-        localStorage.setItem('productos', JSON.stringify(productos));
-        pedidos[indice].estado = nuevoEstado;
-        guardarCompras();
-        mostrarCompras();
-        mostrarToast('Pedido marcado como Devuelto. Stock actualizado (-' + compra.items.length + ' productos).', 'warning');
-        return;
-    }
-    
-    // Devuelto -> Pendiente: SUMA STOCK
-    if (estadoActual === 'Devuelto' && nuevoEstado === 'Pendiente') {
-        for (var j = 0; j < compra.items.length; j++) {
-            var item = compra.items[j];
-            for (var k = 0; k < productos.length; k++) {
-                if (productos[k].id === item.productoId) {
-                    productos[k].stock += item.cantidad;
-                    break;
-                }
-            }
-        }
-        localStorage.setItem('productos', JSON.stringify(productos));
-        pedidos[indice].estado = nuevoEstado;
-        guardarCompras();
-        mostrarCompras();
-        mostrarToast('Pedido marcado como Pendiente. Stock actualizado (+' + compra.items.length + ' productos).', 'info');
-        return;
-    }
-    
-    // Devuelto -> Entregado: SUMA STOCK
-    if (estadoActual === 'Devuelto' && nuevoEstado === 'Entregado') {
-        for (var j = 0; j < compra.items.length; j++) {
-            var item = compra.items[j];
-            for (var k = 0; k < productos.length; k++) {
-                if (productos[k].id === item.productoId) {
-                    productos[k].stock += item.cantidad;
-                    break;
-                }
-            }
-        }
-        localStorage.setItem('productos', JSON.stringify(productos));
-        pedidos[indice].estado = nuevoEstado;
-        guardarCompras();
-        mostrarCompras();
-        mostrarToast('Pedido marcado como Entregado. Stock actualizado (+' + compra.items.length + ' productos).', 'success');
-        return;
-    }
-    
-    // Pendiente -> Devuelto: NO AFECTA STOCK
-    if (estadoActual === 'Pendiente' && nuevoEstado === 'Devuelto') {
-        pedidos[indice].estado = nuevoEstado;
-        guardarCompras();
-        mostrarCompras();
-        mostrarToast('Pedido marcado como Devuelto. (No se habia sumado stock porque estaba Pendiente)', 'warning');
-        return;
-    }
-    
-    // Entregado -> Pendiente: RESTA STOCK
-    if (estadoActual === 'Entregado' && nuevoEstado === 'Pendiente') {
-        for (var j = 0; j < compra.items.length; j++) {
-            var item = compra.items[j];
-            for (var k = 0; k < productos.length; k++) {
-                if (productos[k].id === item.productoId) {
-                    productos[k].stock -= item.cantidad;
-                    if (productos[k].stock < 0) productos[k].stock = 0;
-                    break;
-                }
-            }
-        }
-        localStorage.setItem('productos', JSON.stringify(productos));
-        pedidos[indice].estado = nuevoEstado;
-        guardarCompras();
-        mostrarCompras();
-        mostrarToast('Pedido marcado como Pendiente. Stock actualizado (-' + compra.items.length + ' productos).', 'info');
-        return;
-    }
-    
-    pedidos[indice].estado = nuevoEstado;
-    guardarCompras();
-    mostrarCompras();
-    mostrarToast('Estado actualizado', 'info');
+    api('orders.status', { id: id, estado: nuevoEstado }).then(async function() {
+        await cargarDatosCompra();
+        mostrarToast('Estado actualizado', 'info');
+    }).catch(function(error) {
+        mostrarToast(error.message, 'error');
+    });
 }
 
 function getEstadoHTML(estado) {
@@ -532,7 +443,7 @@ function mostrarModalEstado(id) {
 // FINALIZAR PEDIDO CON MONTO TOTAL
 // ============================================
 
-function finalizarCompra() {
+async function finalizarCompra() {
     var proveedorId = document.getElementById('compraProveedor').value;
     var montoTotal = parseFloat(document.getElementById('montoTotalPagar').value);
     
@@ -559,31 +470,23 @@ function finalizarCompra() {
         }
     }
     
-    var compra = {
-        id: generarId(),
-        fecha: new Date().toLocaleString(),
-        proveedor: proveedor ? proveedor.nombre : 'Desconocido',
-        proveedor_id: proveedorId,
-        items: comprasItems.slice(),
-        total: montoTotal, // Usamos el monto ingresado por el usuario
-        usuario: getUsuarioActual() ? getUsuarioActual().nombre_completo : 'Anonimo',
-        estado: 'Pendiente'
-    };
-    
-    pedidos.push(compra);
-    guardarCompras();
-    
-    comprasItems = [];
-    mostrarListaCompra();
-    document.getElementById('compraProveedor').value = '';
-    document.getElementById('buscarProducto').value = '';
-    document.getElementById('resultadosProductos').style.display = 'none';
-    document.getElementById('productoSeleccionadoInfo').style.display = 'none';
-    document.getElementById('montoTotalPagar').value = '';
-    productoSeleccionado = null;
-    mostrarCompras();
-    
-    mostrarToast('Pedido registrado correctamente. Estado: Pendiente (stock NO sumado)', 'success');
+    try {
+        await api('orders.create', {
+            proveedor_id: proveedorId,
+            total: montoTotal,
+            items: comprasItems.map(function(item) {
+                return {
+                    producto_id: item.productoId,
+                    cantidad: item.cantidad
+                };
+            })
+        });
+        await cargarDatosCompra();
+        document.getElementById('montoTotalPagar').value = '';
+        mostrarToast('Pedido registrado correctamente. Estado: Pendiente', 'success');
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+    }
 }
 
 function mostrarCompras() {
@@ -600,11 +503,11 @@ function mostrarCompras() {
         var c = pedidos[i];
         var productosTexto = '';
         for (var j = 0; j < c.items.length; j++) {
-            productosTexto += c.items[j].nombre + ' x' + c.items[j].cantidad + '<br>';
+            productosTexto += escaparHTML(c.items[j].nombre) + ' x' + c.items[j].cantidad + '<br>';
         }
         html += '<tr>';
-        html += '<td>' + c.fecha + '</td>';
-        html += '<td>' + c.proveedor + '</td>';
+        html += '<td>' + escaparHTML(c.fecha) + '</td>';
+        html += '<td>' + escaparHTML(c.proveedor) + '</td>';
         html += '<td>' + productosTexto + '</td>';
         html += '<td>$' + c.total.toFixed(2) + '</td>';
         html += '<td>' + getEstadoHTML(c.estado || 'Pendiente') + '</td>';
@@ -623,7 +526,7 @@ function agregarBotonExportarCompras() {
     
     var boton = document.createElement('button');
     boton.id = 'btnExportarCompras';
-    boton.innerText = 'Exportar Pedidos a Excel';
+    boton.innerText = 'Exportar Pedidos a CSV';
     boton.style.cssText = 'margin-top: 15px; padding: 10px 20px; background: #f59e0b; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;';
     
     boton.onclick = function() {

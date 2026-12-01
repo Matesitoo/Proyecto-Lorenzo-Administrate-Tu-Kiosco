@@ -1,24 +1,38 @@
 // ventas.js - Sistema de ventas
 
-var productos = JSON.parse(localStorage.getItem('productos')) || [];
+var productos = [];
 var carrito = [];
 var productoActual = null;
 
 document.addEventListener('DOMContentLoaded', function() {
     actualizarCarrito();
-    productos = JSON.parse(localStorage.getItem('productos')) || [];
+    cargarProductosServidor();
 });
+
+async function cargarProductosServidor() {
+    try {
+        var result = await api('products.list');
+        productos = result.productos.map(function(p) {
+            p.id = String(p.id);
+            p.precio = parseFloat(p.precio);
+            p.stock = parseInt(p.stock);
+            return p;
+        });
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+    }
+}
 
 var busqueda = document.getElementById('busqueda');
 if (busqueda) {
     busqueda.addEventListener('input', buscarProducto);
 }
 
-function buscarProducto() {
+async function buscarProducto() {
     var texto = busqueda.value.toLowerCase().trim();
     var info = document.getElementById('infoProducto');
     
-    productos = JSON.parse(localStorage.getItem('productos')) || [];
+    await cargarProductosServidor();
     
     if (texto === '') {
         info.innerHTML = '';
@@ -52,7 +66,7 @@ function buscarProducto() {
     for (var i = 0; i < encontrados.length; i++) {
         var p = encontrados[i];
         html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#f8fafc; border-radius:8px; cursor:pointer;" onclick="seleccionarProducto(\'' + p.id + '\')">';
-        html += '<span><strong>' + p.nombre + '</strong> - ' + formatearMoneda(p.precio) + '</span>';
+        html += '<span><strong>' + escaparHTML(p.nombre) + '</strong> - ' + formatearMoneda(p.precio) + '</span>';
         html += '<span style="font-size:0.8rem; color:#64748b;">Stock: ' + p.stock + '</span>';
         html += '</div>';
     }
@@ -61,8 +75,8 @@ function buscarProducto() {
     info.innerHTML = html;
 }
 
-function seleccionarProducto(id) {
-    productos = JSON.parse(localStorage.getItem('productos')) || [];
+async function seleccionarProducto(id) {
+    await cargarProductosServidor();
     
     var producto = null;
     for (var i = 0; i < productos.length; i++) {
@@ -83,14 +97,14 @@ function mostrarProductoEncontrado(producto) {
     var info = document.getElementById('infoProducto');
     info.innerHTML = 
         '<div style="margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px;">' +
-        '<h3 style="color: #0f172a; font-size: 1.1rem; margin-bottom: 5px;">' + producto.nombre + '</h3>' +
+        '<h3 style="color: #0f172a; font-size: 1.1rem; margin-bottom: 5px;">' + escaparHTML(producto.nombre) + '</h3>' +
         '<p style="font-size: 20px; font-weight: bold; color: #10b981;">Precio: ' + formatearMoneda(producto.precio) + '</p>' +
         '<p style="color: #64748b; font-size: 0.9rem;">Stock disponible: ' + producto.stock + ' u.</p>' +
-        '<p style="color: #64748b; font-size: 0.8rem;">Categoria: ' + (producto.categoria || 'General') + '</p>' +
+        '<p style="color: #64748b; font-size: 0.8rem;">Categoria: ' + escaparHTML(producto.categoria || 'General') + '</p>' +
         '</div>';
 }
 
-function agregarAlCarrito() {
+async function agregarAlCarrito() {
     var cantidadInput = document.getElementById('cantidad');
     var cantidad = parseInt(cantidadInput.value);
     
@@ -99,7 +113,7 @@ function agregarAlCarrito() {
         return;
     }
     
-    productos = JSON.parse(localStorage.getItem('productos')) || [];
+    await cargarProductosServidor();
     
     var productoExiste = false;
     for (var i = 0; i < productos.length; i++) {
@@ -177,7 +191,7 @@ function actualizarCarrito() {
     for (var i = 0; i < carrito.length; i++) {
         var item = carrito[i];
         html += '<tr>';
-        html += '<td>' + item.producto.nombre + '</td>';
+        html += '<td>' + escaparHTML(item.producto.nombre) + '</td>';
         html += '<td>' + item.cantidad + '</td>';
         html += '<td>' + formatearMoneda(item.producto.precio) + '</td>';
         html += '<td>' + formatearMoneda(item.subtotal) + '</td>';
@@ -225,13 +239,13 @@ function formatearFechaConAMPM(fecha) {
     return dia + '/' + mes + '/' + anio + ', ' + horas12 + ':' + minutosStr + ':' + segundosStr + ' ' + ampm;
 }
 
-function finalizarVenta() {
+async function finalizarVenta() {
     if (carrito.length === 0) {
         mostrarToast('No hay productos en el carrito', 'error');
         return;
     }
     
-    productos = JSON.parse(localStorage.getItem('productos')) || [];
+    await cargarProductosServidor();
     
     for (var i = 0; i < carrito.length; i++) {
         var item = carrito[i];
@@ -276,30 +290,27 @@ function finalizarVenta() {
     var ahora = new Date();
     var fechaFormateada = formatearFechaConAMPM(ahora);
     
-    var venta = {
-        id: generarId(),
-        fecha: fechaFormateada,
-        productos: productosVenta,
-        total: total,
-        metodo_pago: metodoPago,
-        usuario: usuario ? usuario.nombre_completo : 'Anonimo',
-        usuario_id: usuario ? usuario.id : null
-    };
-    
-    var ventas = JSON.parse(localStorage.getItem('ventas')) || [];
-    ventas.push(venta);
-    localStorage.setItem('ventas', JSON.stringify(ventas));
-    
-    for (var i = 0; i < carrito.length; i++) {
-        var item = carrito[i];
-        for (var j = 0; j < productos.length; j++) {
-            if (productos[j].id === item.producto.id) {
-                productos[j].stock -= item.cantidad;
-                break;
-            }
-        }
+    var venta;
+    try {
+        var result = await api('sales.create', {
+            metodo_pago: metodoPago,
+            items: productosVenta.map(function(p) {
+                return { id: p.id, cantidad: p.cantidad };
+            })
+        });
+        venta = {
+            id: result.id,
+            fecha: fechaFormateada,
+            productos: productosVenta,
+            total: result.total,
+            metodo_pago: metodoPago,
+            usuario: usuario ? usuario.nombre_completo : 'Anonimo',
+            usuario_id: usuario ? usuario.id : null
+        };
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+        return;
     }
-    localStorage.setItem('productos', JSON.stringify(productos));
     
     generarTicket(venta);
     
@@ -309,7 +320,7 @@ function finalizarVenta() {
     document.getElementById('infoProducto').innerHTML = '';
     
     mostrarToast('Venta registrada correctamente', 'success');
-    productos = JSON.parse(localStorage.getItem('productos')) || [];
+    await cargarProductosServidor();
 }
 
 function generarTicket(venta) {

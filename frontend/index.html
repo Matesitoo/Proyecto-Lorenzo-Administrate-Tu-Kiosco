@@ -167,10 +167,11 @@
             color: #2563eb;
         }
     </style>
+    <script src="js/api.js"></script>
     <script>
-        if (localStorage.getItem("sesionActiva") !== "true") {
-            window.location.href = "login.html";
-        }
+        api("session").then(function(result) {
+            if (!result.usuario) window.location.href = "login.html";
+        }).catch(function() { window.location.href = "login.html"; });
     </script>
 </head>
 <body>

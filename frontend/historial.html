@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <title>Historial - Adminístrate tu Kiosco</title>
     <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/api.js"></script>
     <script>
-        if (localStorage.getItem("sesionActiva") !== "true") {
-            window.location.href = "login.html";
-        }
+        api("session").then(function(result) {
+            if (!result.usuario) window.location.href = "login.html";
+        }).catch(function() { window.location.href = "login.html"; });
     </script>
 </head>
 <body>

@@ -1,16 +1,43 @@
 // dashboard.js - Panel de control
 
-var productos = JSON.parse(localStorage.getItem('productos')) || [];
-var ventas = JSON.parse(localStorage.getItem('ventas')) || [];
+var productos = [];
+var ventas = [];
 
 document.addEventListener('DOMContentLoaded', function() {
-    actualizarDashboard();
-    mostrarUltimasVentas();
-    mostrarNombreUsuario();
-    mostrarDetalleStockBajo();
-    mostrarDetalleSinStock();
-    mostrarInfoExtra();
+    cargarDatosServidor();
 });
+
+async function cargarDatosServidor() {
+    try {
+        var productoResult = await api('products.list');
+        var ventaResult = await api('sales.list');
+        productos = productoResult.productos.map(function(p) {
+            p.id = String(p.id);
+            p.stock = parseInt(p.stock);
+            p.stock_minimo = parseInt(p.stock_minimo);
+            p.precio = parseFloat(p.precio);
+            return p;
+        });
+        ventas = ventaResult.ventas.map(function(v) {
+            v.total = parseFloat(v.total);
+            v.fecha = formatearFechaVista(v.fecha);
+            v.productos = v.productos.map(function(p) {
+                p.cantidad = parseInt(p.cantidad);
+                p.nombre = p.nombre;
+                return p;
+            });
+            return v;
+        });
+        actualizarDashboard();
+        mostrarUltimasVentas();
+        mostrarNombreUsuario();
+        mostrarDetalleStockBajo();
+        mostrarDetalleSinStock();
+        mostrarInfoExtra();
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+    }
+}
 
 function actualizarDashboard() {
     document.getElementById('cantProductos').innerText = productos.length;
@@ -22,7 +49,7 @@ function actualizarDashboard() {
     }
     document.getElementById('ingresos').innerText = formatearMoneda(ingresos);
     
-    // Stock bajo (1 a 5 unidades)
+    // Stock bajo según el mínimo configurado para cada producto.
     var stockBajo = 0;
     var productosBajo = [];
     // Sin stock (0 unidades)
@@ -34,7 +61,7 @@ function actualizarDashboard() {
         if (p.stock === 0) {
             sinStock++;
             productosSinStock.push(p);
-        } else if (p.stock <= (p.stock_minimo || 5)) {
+        } else if (p.stock <= p.stock_minimo) {
             stockBajo++;
             productosBajo.push(p);
         }
@@ -81,7 +108,7 @@ function mostrarDetalleStockBajo() {
     
     for (var i = 0; i < productos.length; i++) {
         var p = productos[i];
-        if (p.stock > 0 && p.stock <= (p.stock_minimo || 5)) {
+        if (p.stock > 0 && p.stock <= p.stock_minimo) {
             productosBajo.push(p);
         }
     }
@@ -93,12 +120,12 @@ function mostrarDetalleStockBajo() {
     }
     
     container.style.display = 'block';
-    var html = '<h3>⚠️ Productos con poco stock (1 a ' + (productos[0]?.stock_minimo || 5) + ' unidades)</h3><ul>';
+    var html = '<h3>⚠️ Productos con poco stock</h3><ul>';
     for (var i = 0; i < productosBajo.length; i++) {
         var p = productosBajo[i];
         html += '<li>';
-        html += '<span class="nombre">' + p.nombre + '</span>';
-        html += '<span class="stock">Stock: ' + p.stock + ' (minimo: ' + (p.stock_minimo || 5) + ')</span>';
+        html += '<span class="nombre">' + escaparHTML(p.nombre) + '</span>';
+        html += '<span class="stock">Stock: ' + p.stock + ' (minimo: ' + p.stock_minimo + ')</span>';
         html += '</li>';
     }
     html += '</ul>';
@@ -126,7 +153,7 @@ function mostrarDetalleSinStock() {
     for (var i = 0; i < productosSinStock.length; i++) {
         var p = productosSinStock[i];
         html += '<li>';
-        html += '<span class="nombre">' + p.nombre + '</span>';
+        html += '<span class="nombre">' + escaparHTML(p.nombre) + '</span>';
         html += '<span class="stock">Stock: 0</span>';
         html += '</li>';
     }
@@ -168,15 +195,14 @@ function mostrarInfoExtra() {
     var mes = hoy.getMonth() + 1;
     var anio = hoy.getFullYear();
     
-    var fechaHoy1 = dia + '/' + mes + '/' + anio;
-    var fechaHoy2 = dia + '/' + ('0' + mes).slice(-2) + '/' + anio;
+    var fechaHoy = ('0' + dia).slice(-2) + '/' + ('0' + mes).slice(-2) + '/' + anio;
     
     var ventasHoy = 0;
     var montoHoy = 0;
     
     for (var i = 0; i < ventas.length; i++) {
         var fechaVenta = ventas[i].fecha.split(',')[0];
-        if (fechaVenta === fechaHoy1 || fechaVenta === fechaHoy2) {
+        if (fechaVenta === fechaHoy) {
             ventasHoy++;
             montoHoy += ventas[i].total;
         }
@@ -195,11 +221,11 @@ function mostrarUltimasVentas() {
     }
     
     lista.innerHTML = '';
-    var ultimas = ventas.slice().reverse().slice(0, 5);
+    var ultimas = ventas.slice(0, 5);
     for (var i = 0; i < ultimas.length; i++) {
         var venta = ultimas[i];
-        var usuario = venta.usuario ? ' - Vendedor: ' + venta.usuario : '';
-        lista.innerHTML += '<li><strong>' + venta.fecha + '</strong> - Total: ' + formatearMoneda(venta.total) + usuario + '</li>';
+        var usuario = venta.usuario ? ' - Vendedor: ' + escaparHTML(venta.usuario) : '';
+        lista.innerHTML += '<li><strong>' + escaparHTML(venta.fecha) + '</strong> - Total: ' + formatearMoneda(venta.total) + usuario + '</li>';
     }
 }
 

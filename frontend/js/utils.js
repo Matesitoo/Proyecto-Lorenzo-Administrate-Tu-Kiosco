@@ -14,6 +14,19 @@ function mostrarToast(mensaje, tipo = 'success') {
     }, 3000);
 }
 
+function escaparHTML(valor) {
+    return String(valor == null ? '' : valor).replace(/[&<>"']/g, function(caracter) {
+        switch (caracter) {
+            case '&': return '&amp;';
+            case '<': return '&lt;';
+            case '>': return '&gt;';
+            case '"': return '&quot;';
+            case "'": return '&#39;';
+            default: return caracter;
+        }
+    });
+}
+
 // Validar que los campos sean números positivos
 function validarNumeroPositivo(valor, campo) {
     const num = parseFloat(valor);
@@ -33,6 +46,20 @@ function formatearMoneda(valor) {
     }).format(valor);
 }
 
+// Convertir fechas MySQL al formato visible usado por las vistas
+function formatearFechaVista(fecha) {
+    if (!fecha) return '';
+    var partes = fecha.trim().split(/[\sT]/);
+    var diaMesAnio = partes[0].split('-');
+    if (diaMesAnio.length !== 3) return fecha;
+
+    var fechaBase = diaMesAnio[2] + '/' + diaMesAnio[1] + '/' + diaMesAnio[0];
+    if (!partes[1]) return fechaBase;
+
+    var hora = partes[1].split('.')[0];
+    return fechaBase + ', ' + hora;
+}
+
 // Generar ID unico
 function generarId() {
     return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
@@ -50,14 +77,29 @@ function esAdmin() {
 }
 
 // Cerrar sesion
-function cerrarSesion() {
-    localStorage.removeItem('sesionActiva');
+async function cerrarSesion() {
+    try {
+        await api('logout');
+    } catch (error) {
+        mostrarToast(error.message || 'No se pudo cerrar la sesión', 'error');
+        return;
+    }
     localStorage.removeItem('usuarioActual');
-    localStorage.removeItem('nombreUsuario');
     window.location.href = 'login.html';
 }
 
-// Hash de contrasenia (simulacion)
-function hashPassword(password) {
-    return btoa(password);
+// Exigir una sesion real del servidor
+async function comprobarSesion() {
+    try {
+        var result = await api('session');
+        if (!result.usuario) {
+            window.location.href = 'login.html';
+            return null;
+        }
+        localStorage.setItem('usuarioActual', JSON.stringify(result.usuario));
+        return result.usuario;
+    } catch (error) {
+        window.location.href = 'login.html';
+        return null;
+    }
 }

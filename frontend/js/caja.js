@@ -1,14 +1,35 @@
 // caja.js - Gestion de caja con formateo en tiempo real
 
-var caja = JSON.parse(localStorage.getItem('caja')) || [];
-var ventas = JSON.parse(localStorage.getItem('ventas')) || [];
+var caja = [];
+var ventas = [];
 
 document.addEventListener('DOMContentLoaded', function() {
-    mostrarEstadoCaja();
-    mostrarMovimientosCaja();
-    actualizarResumenCaja();
-    configurarFormateoMontos();
+    cargarCaja();
 });
+
+async function cargarCaja() {
+    try {
+        var cajaResult = await api('cash.status');
+        var ventaResult = await api('sales.list');
+        caja = cajaResult.movimientos.map(function(m) {
+            m.estado = m.estado || (m.tipo === 'apertura' ? 'abierta' : 'cerrada');
+            m.monto = parseFloat(m.monto);
+            m.usuario = m.usuario || 'Anonimo';
+            return m;
+        });
+        ventas = ventaResult.ventas.map(function(v) {
+            v.total = parseFloat(v.total);
+            v.fecha = formatearFechaVista(v.fecha);
+            return v;
+        });
+        mostrarEstadoCaja();
+        mostrarMovimientosCaja();
+        actualizarResumenCaja();
+        configurarFormateoMontos();
+    } catch (error) {
+        mostrarToast(error.message, 'error');
+    }
+}
 
 // ============================================
 // FUNCIONES DE FORMATEO EN VIVO
@@ -162,7 +183,7 @@ function configurarFormateoMontos() {
 // FUNCIONES DE CAJA
 // ============================================
 
-function abrirCaja() {
+async function abrirCaja() {
     var input = document.getElementById('montoInicial');
     var montoInicial = desformatearNumero(input.value);
     
@@ -172,40 +193,16 @@ function abrirCaja() {
     }
     
     // Verificar si ya hay una caja abierta
-    var cajaAbierta = false;
-    for (var i = 0; i < caja.length; i++) {
-        if (caja[i].estado === 'abierta') {
-            cajaAbierta = true;
-            break;
-        }
+    try {
+        await api('cash.open', { monto: montoInicial });
+        await cargarCaja();
+        mostrarToast('Caja abierta correctamente', 'success');
+    } catch (error) {
+        mostrarToast(error.message, 'error');
     }
-    
-    if (cajaAbierta) {
-        mostrarToast('Ya hay una caja abierta', 'error');
-        return;
-    }
-    
-    var registro = {
-        id: generarId(),
-        fecha: new Date().toLocaleString(),
-        tipo: 'apertura',
-        monto: montoInicial,
-        descripcion: 'Apertura de caja',
-        estado: 'abierta',
-        usuario: getUsuarioActual() ? getUsuarioActual().nombre_completo : 'Anonimo'
-    };
-    
-    caja.push(registro);
-    localStorage.setItem('caja', JSON.stringify(caja));
-    
-    input.value = '';
-    mostrarEstadoCaja();
-    mostrarMovimientosCaja();
-    actualizarResumenCaja();
-    mostrarToast('Caja abierta correctamente', 'success');
 }
 
-function cerrarCaja() {
+async function cerrarCaja() {
     var input = document.getElementById('montoFinal');
     var montoFinal = desformatearNumero(input.value);
     
@@ -215,63 +212,16 @@ function cerrarCaja() {
     }
     
     // Verificar si hay una caja abierta
-    var cajaAbierta = false;
-    var indiceApertura = -1;
-    for (var i = 0; i < caja.length; i++) {
-        if (caja[i].estado === 'abierta') {
-            cajaAbierta = true;
-            indiceApertura = i;
-            break;
-        }
+    try {
+        var result = await api('cash.close', { monto: montoFinal });
+        await cargarCaja();
+        mostrarToast(
+            'Caja cerrada. Diferencia: ' + formatearNumero(result.diferencia),
+            result.diferencia === 0 ? 'success' : 'warning'
+        );
+    } catch (error) {
+        mostrarToast(error.message, 'error');
     }
-    
-    if (!cajaAbierta) {
-        mostrarToast('No hay una caja abierta', 'error');
-        return;
-    }
-    
-    // Calcular ventas del dia
-    var hoy = new Date();
-    var dia = hoy.getDate();
-    var mes = hoy.getMonth() + 1;
-    var anio = hoy.getFullYear();
-    var fechaHoy = dia + '/' + mes + '/' + anio;
-    
-    var ventasHoy = 0;
-    for (var i = 0; i < ventas.length; i++) {
-        var fechaVenta = ventas[i].fecha.split(',')[0];
-        if (fechaVenta === fechaHoy) {
-            ventasHoy += ventas[i].total;
-        }
-    }
-    
-    var montoApertura = caja[indiceApertura].monto;
-    var montoEsperado = montoApertura + ventasHoy;
-    var diferencia = montoFinal - montoEsperado;
-    
-    var registro = {
-        id: generarId(),
-        fecha: new Date().toLocaleString(),
-        tipo: 'cierre',
-        monto: montoFinal,
-        monto_esperado: montoEsperado,
-        diferencia: diferencia,
-        descripcion: 'Cierre de caja',
-        estado: 'cerrada',
-        usuario: getUsuarioActual() ? getUsuarioActual().nombre_completo : 'Anonimo'
-    };
-    
-    caja.push(registro);
-    // Marcar la apertura como cerrada
-    caja[indiceApertura].estado = 'cerrada';
-    
-    localStorage.setItem('caja', JSON.stringify(caja));
-    
-    input.value = '';
-    mostrarEstadoCaja();
-    mostrarMovimientosCaja();
-    actualizarResumenCaja();
-    mostrarToast('Caja cerrada correctamente', 'success');
 }
 
 function mostrarEstadoCaja() {
@@ -289,11 +239,14 @@ function mostrarEstadoCaja() {
     }
     
     if (cajaAbierta) {
+        var apertura = caja.find(function(m) {
+            return m.estado === 'abierta';
+        });
         estadoDiv.innerHTML = `
             <div style="background:#d1fae5; padding:20px; border-radius:10px; border-left:4px solid #10b981;">
                 <h3 style="color:#065f46;">✅ Caja abierta</h3>
                 <p style="color:#065f46;">Monto inicial: $${formatearNumero(montoApertura)}</p>
-                <p style="color:#065f46;">Abierta por: ${caja[caja.length-1].usuario}</p>
+                <p style="color:#065f46;">Abierta por: ${escaparHTML(apertura ? apertura.usuario : 'Anonimo')}</p>
             </div>
         `;
         document.getElementById('accionesCaja').innerHTML = `
@@ -345,11 +298,11 @@ function mostrarMovimientosCaja() {
         var colorDiferencia = (m.diferencia !== undefined) ? (m.diferencia >= 0 ? '#10b981' : '#dc2626') : '#94a3b8';
         
         html += '<tr>';
-        html += '<td>' + m.fecha + '</td>';
+        html += '<td>' + escaparHTML(m.fecha) + '</td>';
         html += '<td style="color:' + color + '; font-weight:bold;">' + tipoDisplay + '</td>';
         html += '<td>$' + montoFormateado + '</td>';
         html += '<td style="color:' + colorDiferencia + '; font-weight:bold;">' + diferenciaFormateada + '</td>';
-        html += '<td>' + m.usuario + '</td>';
+        html += '<td>' + escaparHTML(m.usuario) + '</td>';
         html += '</tr>';
     }
     tabla.innerHTML = html;
@@ -360,7 +313,7 @@ function actualizarResumenCaja() {
     var dia = hoy.getDate();
     var mes = hoy.getMonth() + 1;
     var anio = hoy.getFullYear();
-    var fechaHoy = dia + '/' + mes + '/' + anio;
+    var fechaHoy = ('0' + dia).slice(-2) + '/' + ('0' + mes).slice(-2) + '/' + anio;
     
     var ventasHoy = 0;
     var cantidadVentas = 0;

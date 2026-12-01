@@ -312,10 +312,11 @@
             }
         }
     </style>
+    <script src="js/api.js"></script>
     <script>
-        if (localStorage.getItem("sesionActiva") !== "true") {
-            window.location.href = "login.html";
-        }
+        api("session").then(function(result) {
+            if (!result.usuario) window.location.href = "login.html";
+        }).catch(function() { window.location.href = "login.html"; });
     </script>
 </head>
 <body>
@@ -393,7 +394,7 @@
                     </ul>
                 </div>
                 <div class="historial-footer">
-                    <button class="btn-exportar-historial" onclick="exportarHistorial()">Exportar Historial a Excel</button>
+                    <button class="btn-exportar-historial" onclick="exportarHistorial()">Exportar Historial a CSV</button>
                 </div>
             </div>
         </div>
