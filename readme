@@ -778,14 +778,17 @@ Avance acumulado estimado del proyecto:
 
 #### Curva S al cierre del Hito 4
 
-```mermaid
-xychart-beta
-    title "Avance acumulado hasta el Hito 4"
-    x-axis "Semana" [1, 2, 3, 4, 5, 6, 7, 8, 9]
-    y-axis "Avance (%)" 0 --> 100
-    line [5, 15, 20, 30, 50, 75, 88, 92, 92]
-```
-
+| Semana | Avance acumulado |
+|:------:|:----------------:|
+| 1      | 5%               |
+| 2      | 15%              |
+| 3      | 20%              |
+| 4      | 30%              |
+| 5      | 50%              | 
+| 6      | 75%              |
+| 7      | 88%              |
+| 8      | 92%              | 
+| 9      | 92%              |
 
 Avance estimado por componente:
 
@@ -1523,11 +1526,17 @@ reconstrucción retrospectiva, separada de la curva planificada.
 | Semana | Planificado | Estimacion       |
 |:------:|:-----------:|:----------------:|
 | 1      | 5%          | 5%               |
+| 2      | 15%         | 15%              |
+| 3      | 20%         | 20%              |
 | 4      | 30%         | 30%              |
+| 5      | 50%         | 50%              |
 | 6      | 75%         | 75%              |
+| 7      | 88%         | 88%              |
 | 8      | 92%         | 92%              |
+| 9      | 92%         | 92%              |
 | 10     | 96%         | 96%              |
-| 12     | 100%        | 98%              |
+| 11     | 98%         | 98%              |
+| 12     | 98%         | 100%             |
 
 ### Acceso al sistema
 
