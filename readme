@@ -318,15 +318,12 @@ Toda esta información se presenta mediante una interfaz gráfica simple e intui
 
 #### Diagrama simplificado del funcionamiento
 
-```mermaid
-flowchart TD
     U[Usuario] --> I[Ingreso de datos]
     I --> V[Validación de información]
     V --> P[Procesamiento interno]
     P --> A[Actualización de productos y registro de ventas]
     A --> R[Presentación de resultados]
     R --> U
-```
 
 #### Conclusión
 
@@ -367,8 +364,6 @@ comerciales y la sesión se gestionan en el servidor.
 
 #### Diagrama de arquitectura implementada
 
-```mermaid
-flowchart LR
     U[Usuario] --> B[Navegador]
     B --> F[Frontend: HTML, CSS y JavaScript]
     F -->|fetch, JSON y cookie de sesión| A[Apache: backend/api.php]
@@ -378,7 +373,6 @@ flowchart LR
     DB --> PDO[PDO]
     PDO --> SQL[(MySQL: kioscosys)]
     B -->|Historial auxiliar| LS[(localStorage)]
-```
 
 La aplicación inicia sesión mediante PHP y mantiene la autenticación en una cookie de sesión.
 La copia de los datos visibles del usuario se guarda en `localStorage` únicamente para uso de
@@ -468,12 +462,9 @@ La base de datos SQL se denomina `kioscosys` y contiene las siguientes tablas:
 
 ##### Diagrama simplificado de relaciones
 
-```mermaid
-flowchart LR
     U[USUARIOS] -->|1:N registra| V[VENTAS]
     V -->|1:N contiene| D[DETALLE_VENTAS]
     D -->|N:1 referencia| P[PRODUCTOS]
-```
 
 La tabla `usuarios` se relaciona con `ventas` mediante `usuario_id`. La tabla `ventas` se
 relaciona con `detalle_ventas` mediante `venta_id`. A su vez, cada detalle corresponde a un
@@ -494,8 +485,6 @@ producto registrado en `productos`.
 
 ##### Diagrama del flujo de venta
 
-```mermaid
-sequenceDiagram
     actor Usuario
     participant Frontend
     participant API as API PHP
@@ -507,27 +496,20 @@ sequenceDiagram
     MySQL-->>API: Confirma transacción o informa error
     API-->>Frontend: Devuelve resultado
     Frontend-->>Usuario: Confirma venta o muestra error
-```
 
 ##### Diagrama entidad-relación principal implementado
 
-```mermaid
-erDiagram
     USUARIOS ||--o{ VENTAS : registra
     VENTAS ||--|{ DETALLE_VENTAS : contiene
     PRODUCTOS ||--o{ DETALLE_VENTAS : aparece_en
-```
 
 ##### Relaciones adicionales implementadas
 
-```mermaid
-erDiagram
     PROVEEDORES ||--o{ PEDIDOS : recibe
     USUARIOS ||--o{ PEDIDOS : registra
     PEDIDOS ||--|{ DETALLE_PEDIDOS : contiene
     PRODUCTOS ||--o{ DETALLE_PEDIDOS : solicitado_en
     USUARIOS ||--o{ MOVIMIENTOS_CAJA : registra
-```
 
 El diagrama principal muestra usuarios, ventas, detalles y productos. El bloque adicional
 completa las relaciones de proveedores, pedidos y caja. Los nombres corresponden a las tablas
@@ -808,12 +790,9 @@ Avance estimado por componente:
 
 #### Avance general estimado al finalizar el Hito 4
 
-```mermaid
-pie showData
     title Avance del proyecto al cierre del Hito 4
     "Completado" : 92
     "Restante" : 8
-```
 
 El porcentaje representa el avance del prototipo académico y la documentación al cierre del
 Hito 4. Posteriormente se incorporó el backend PHP y la integración con MySQL.
@@ -914,13 +893,12 @@ completamente independiente.
 
 ##### Continuidad del avance planificado
 
-```mermaid
-xychart-beta
-    title "Continuidad del avance planificado"
-    x-axis "Etapa" ["Hito 4", "Hito 5: backend", "Hito 5: módulos", "Hito 6"]
-    y-axis "Avance (%)" 90 --> 100
-    line [92, 96, 98, 100]
-```
+| Etapa           | Avance planificado |
+|:---------------:|:------------------:|
+| Hito 4          | 92%                |
+| Hito 5: backend | 96%                |
+| Hito 5: moulos  | 98%                |
+| Hito 6          | 100%               |
 
 ### Diseño de base de datos y diccionario de datos
 
